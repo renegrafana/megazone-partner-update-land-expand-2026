@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Megazone Cloud × Grafana — Partner Enablement 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #f5f5f5;
+    color: #1a1a2e;
+    scroll-behavior: smooth;
+  }
+
+  /* ===== LANGUAGE TOGGLE ===== */
+  .lang-toggle {
+    position: fixed;
+    top: 20px;
+    right: 60px;
+    z-index: 1001;
+    display: flex;
+    gap: 0;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+  .lang-btn {
+    padding: 8px 18px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Inter', sans-serif;
+  }
+  .lang-btn.active {
+    background: #FF6B35;
+    color: #fff;
+  }
+  .lang-btn:not(.active) {
+    background: rgba(255,255,255,0.9);
+    color: #333;
+  }
+  .lang-btn:hover:not(.active) {
+    background: #fff;
+  }
+  .ko { display: none; }
+  body.korean .en { display: none; }
+  body.korean .ko { display: block; }
+  body.korean .ko-inline { display: inline; }
+  body.korean .en-inline { display: none; }
+  .ko-inline { display: none; }
+
+  /* ===== SLIDE CONTAINER ===== */
+  .slide {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide-inner {
+    max-width: 1100px;
+    width: 100%;
+    z-index: 2;
+    position: relative;
+  }
+
+  /* ===== NAV DOTS ===== */
+  .nav-dots {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .nav-dots a {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.15);
+    display: block;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+  }
+  .nav-dots a:hover {
+    background: #FF6B35;
+    transform: scale(1.3);
+  }
+
+  /* ===== COMMON BADGE STYLES ===== */
+  .badge {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+
+  /* ===== SLIDE 1: TITLE ===== */
+  .slide-title {
+    background: linear-gradient(135deg, #FF6B35 0%, #F7931E 40%, #FFB347 70%, #FFD700 100%);
+    text-align: center;
+  }
+  .slide-title h1 {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    margin-bottom: 16px;
+    line-height: 1.1;
+  }
+  .slide-title .partner-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.25);
+    color: #fff;
+    padding: 8px 24px;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    backdrop-filter: blur(10px);
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+  }
+  .slide-title .subtitle {
+    font-size: 1.6rem;
+    color: rgba(255,255,255,0.95);
+    font-weight: 400;
+    margin-bottom: 30px;
+  }
+  .slide-title .date-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.25);
+    color: #fff;
+    padding: 10px 28px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+  }
+  .slide-title .logo-text {
+    font-size: 5rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.1);
+    position: absolute;
+    bottom: 30px;
+    right: 40px;
+    letter-spacing: -2px;
+  }
+
+  /* ===== SLIDE 2: GARTNER ===== */
+  .slide-gartner {
+    background: linear-gradient(135deg, #F7931E 0%, #FF6B35 40%, #e85d26 70%, #d14f1e 100%);
+  }
+  .slide-gartner .badge { background: rgba(255,255,255,0.25); color: #fff; }
+  .slide-gartner h2 { font-size: 2.8rem; color: #fff; font-weight: 800; margin-bottom: 12px; text-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+  .slide-gartner .sub { font-size: 1.15rem; color: rgba(255,255,255,0.92); margin-bottom: 40px; line-height: 1.6; }
+  .gartner-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 30px; }
+  .gartner-card {
+    background: #fff;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .gartner-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
+  .gartner-card .icon { font-size: 2.2rem; margin-bottom: 12px; }
+  .gartner-card .number { font-size: 2.2rem; font-weight: 900; color: #d14f1e; margin-bottom: 6px; }
+  .gartner-card .label { font-size: 0.85rem; color: #666; line-height: 1.4; }
+  .gartner-context {
+    background: #fff;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px;
+    padding: 24px 28px;
+    color: #444;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .gartner-context strong { color: #d14f1e; }
+
+  /* ===== SLIDE 3: COMPANY GROWTH ===== */
+  .slide-growth {
+    background: linear-gradient(135deg, #FFB347 0%, #F7931E 40%, #FF6B35 70%, #e85d26 100%);
+  }
+  .slide-growth .badge { background: rgba(255,255,255,0.25); color: #fff; }
+  .slide-growth h2 { font-size: 2.8rem; color: #fff; font-weight: 800; margin-bottom: 12px; text-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+  .slide-growth .sub { font-size: 1.1rem; color: rgba(255,255,255,0.92); margin-bottom: 36px; }
+  .growth-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .growth-card {
+    background: #fff;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 16px;
+    padding: 28px 22px;
+    text-align: center;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .growth-card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
+  .growth-card .number { font-size: 2.4rem; font-weight: 900; color: #e85d26; margin-bottom: 6px; }
+  .growth-card .label { font-size: 0.9rem; color: #666; line-height: 1.4; }
+
+  /* ===== SLIDE 4: MARKET OPPORTUNITY ===== */
+  .slide-market {
+    background: linear-gradient(135deg, #e85d26 0%, #FF6B35 40%, #F7931E 70%, #FFB347 100%);
+  }
+  .slide-market .badge { background: rgba(255,255,255,0.25); color: #fff; }
+  .slide-market h2 { font-size: 2.8rem; color: #fff; font-weight: 800; margin-bottom: 12px; text-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+  .slide-market .sub { font-size: 1.1rem; color: rgba(255,255,255,0.92); margin-bottom: 36px; line-height: 1.6; }
+  .market-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 36px; }
+  .market-stat {
+    background: #fff;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .market-stat:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
+  .market-stat .number { font-size: 2.2rem; font-weight: 900; color: #e85d26; margin-bottom: 6px; }
+  .market-stat .label { font-size: 0.85rem; color: #666; line-height: 1.4; }
+  .market-drivers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .market-driver {
+    background: #fff;
+    border-radius: 14px;
+    padding: 24px 20px;
+    transition: all 0.3s;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .market-driver:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
+  .market-driver .icon { font-size: 2rem; margin-bottom: 10px; }
+  .market-driver h4 { color: #d14f1e; font-size: 1rem; margin-bottom: 8px; }
+  .market-driver p { color: #555; font-size: 0.85rem; line-height: 1.5; }
+
+  /* ===== SLIDE 5: AI STORY ===== */
+  .slide-ai {
+    background: linear-gradient(135deg, #FF6B35 0%, #e85d26 30%, #d14f1e 60%, #c44518 100%);
+  }
+  .slide-ai .badge { background: rgba(255,255,255,0.2); color: #fff; }
+  .slide-ai h2 { font-size: 2.8rem; color: #fff; font-weight: 800; margin-bottom: 12px; text-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+  .slide-ai .sub { font-size: 1.1rem; color: rgba(255,255,255,0.9); margin-bottom: 36px; line-height: 1.6; }
+  .ai-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .ai-card {
+    background: #fff;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px;
+    padding: 30px 24px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .ai-card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
+  .ai-card .icon { font-size: 2.2rem; margin-bottom: 12px; }
+  .ai-card h4 { color: #d14f1e; font-size: 1.15rem; margin-bottom: 10px; font-weight: 700; }
+  .ai-card p { color: #555; font-size: 0.9rem; line-height: 1.6; }
+  .ai-card .stat {
+    display: inline-block;
+    background: #FFF3E8;
+    color: #d14f1e;
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-top: 10px;
+  }
+  .ai-opp {
+    margin-top: 30px;
+    background: #fff;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 16px;
+    padding: 28px 30px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .ai-opp h4 { color: #d14f1e; font-size: 1.2rem; margin-bottom: 10px; }
+  .ai-opp p { color: #555; font-size: 0.95rem; line-height: 1.6; }
+
+  /* ===== SLIDE 6: WHY GRAFANA WINS ===== */
+  .slide-wins {
+    background: linear-gradient(135deg, #FF6B35, #F7931E, #FFD700);
+  }
+  .slide-wins .badge { background: rgba(255,255,255,0.25); color: #fff; }
+  .slide-wins h2 { font-size: 2.8rem; color: #fff; font-weight: 800; margin-bottom: 12px; text-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+  .slide-wins .sub { font-size: 1.1rem; color: rgba(255,255,255,0.95); margin-bottom: 36px; }
+  .wins-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .win-card {
+    background: rgba(255,255,255,0.92);
+    border-radius: 16px;
+    padding: 26px 22px;
+    transition: all 0.3s;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+  }
+  .win-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
+  .win-card .icon { font-size: 2rem; margin-bottom: 10px; }
+  .win-card h4 { color: #1a1a2e; font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+  .win-card p { color: #555; font-size: 0.85rem; line-height: 1.5; margin-bottom: 10px; }
+  .win-card .vs {
+    display: inline-block;
+    background: #fff3e0;
+    color: #e65100;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  /* ===== SLIDE 7: CUSTOMER CHALLENGES ===== */
+  .slide-challenges {
+    background: linear-gradient(135deg, #d14f1e 0%, #e85d26 30%, #FF6B35 60%, #F7931E 100%);
+  }
+  .slide-challenges .badge { background: rgba(255,255,255,0.2); color: #fff; }
+  .slide-challenges h2 { font-size: 2.8rem; color: #fff; font-weight: 800; margin-bottom: 12px; text-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+  .slide-challenges .sub { font-size: 1.1rem; color: rgba(255,255,255,0.88); margin-bottom: 36px; line-height: 1.6; }
+  .challenge-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .challenge-card {
+    background: #fff;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px;
+    padding: 26px 22px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .challenge-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
+  .challenge-card .icon { font-size: 1.8rem; margin-bottom: 10px; }
+  .challenge-card h4 { color: #d14f1e; font-size: 1.05rem; margin-bottom: 8px; font-weight: 700; }
+  .challenge-card p { color: #555; font-size: 0.85rem; line-height: 1.5; }
+  .challenge-card .impact { margin-top: 10px; color: #e85d26; font-size: 0.8rem; font-weight: 600; }
+
+  /* ===== SLIDE 8: GRAFANA STACK ===== */
+  .slide-stack {
+    background: linear-gradient(135deg, #F7931E 0%, #FFB347 30%, #FFD700 60%, #ffe066 100%);
+  }
+  .slide-stack .badge { background: rgba(0,0,0,0.12); color: #7a3d00; }
+  .slide-stack h2 { font-size: 2.8rem; color: #5a2d00; font-weight: 800; margin-bottom: 12px; }
+  .slide-stack .sub { font-size: 1.1rem; color: rgba(90,45,0,0.75); margin-bottom: 36px; line-height: 1.6; }
+  .stack-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+  .stack-card {
+    background: #fff;
+    border: 1px solid rgba(255,255,255,0.7);
+    border-radius: 14px;
+    padding: 22px 18px;
+    text-align: center;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+  .stack-card:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(0,0,0,0.12); }
+  .stack-card .icon { font-size: 1.8rem; margin-bottom: 8px; }
+  .stack-card h4 { color: #5a2d00; font-size: 0.95rem; margin-bottom: 6px; font-weight: 700; }
+  .stack-card p { color: #777; font-size: 0.8rem; line-height: 1.4; }
+  .stack-partner-box {
+    background: #fff;
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 16px;
+    padding: 24px 28px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+  .stack-partner-box h4 { color: #7a3d00; font-size: 1.15rem; margin-bottom: 10px; }
+  .stack-partner-box p { color: #666; font-size: 0.9rem; line-height: 1.6; }
+
+  /* ===== SLIDE 9: LAND & EXPAND ===== */
+  .slide-landexpand {
+    background: linear-gradient(135deg, #FFB347 0%, #FF6B35 40%, #e85d26 70%, #d14f1e 100%);
+  }
+  .slide-landexpand .badge { background: rgba(255,255,255,0.25); color: #fff; }
+  .slide-landexpand h2 { font-size: 2.8rem; color: #fff; font-weight: 800; margin-bottom: 12px; text-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+  .slide-landexpand .sub { font-size: 1.1rem; color: rgba(255,255,255,0.95); margin-bottom: 36px; }
+  .le-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 30px; }
+  .le-step {
+    background: rgba(255,255,255,0.92);
+    border-radius: 18px;
+    padding: 30px 24px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+  }
+  .le-step:hover { transform: translateY(-6px); }
+  .le-step .step-num {
+    display: inline-block;
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, #FF6B35, #F7931E);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    font-weight: 800;
+    line-height: 40px;
+    margin-bottom: 14px;
+  }
+  .le-step h4 { color: #1a1a2e; font-size: 1.2rem; margin-bottom: 8px; }
+  .le-step p { color: #666; font-size: 0.85rem; line-height: 1.5; }
+  .le-partner {
+    background: rgba(255,255,255,0.15);
+    border: 2px dashed rgba(255,255,255,0.4);
+    border-radius: 16px;
+    padding: 22px 28px;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  .le-partner p { color: #fff; font-size: 1rem; font-weight: 500; }
+  .le-partner strong { color: #FFD700; }
+
+  /* DNX Case Study */
+  .dnx-story {
+    background: #fff;
+    border-radius: 18px;
+    padding: 34px 30px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    margin-top: 10px;
+  }
+  .dnx-story .dnx-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #FFE0CC;
+  }
+  .dnx-story .dnx-header .icon { font-size: 2.4rem; }
+  .dnx-story .dnx-header h4 { color: #d14f1e; font-size: 1.2rem; font-weight: 800; }
+  .dnx-story .dnx-header .tag { font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+  .dnx-story p { color: #444; font-size: 0.9rem; line-height: 1.7; margin-bottom: 12px; }
+  .dnx-numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 20px 0; }
+  .dnx-num {
+    background: linear-gradient(135deg, #FFF3E8, #FFE0CC);
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+  }
+  .dnx-num .val { font-size: 1.8rem; font-weight: 900; color: #d14f1e; }
+  .dnx-num .lbl { font-size: 0.75rem; color: #885030; margin-top: 4px; }
+  .dnx-takeaway {
+    background: linear-gradient(135deg, #FF6B35, #F7931E);
+    border-radius: 12px;
+    padding: 16px 20px;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-top: 16px;
+  }
+
+  /* ===== SLIDE 10: CUSTOMER STORIES ===== */
+  .slide-stories {
+    background: linear-gradient(135deg, #d14f1e 0%, #c44518 30%, #b03c14 60%, #9c3410 100%);
+    min-height: auto;
+    padding: 80px 40px;
+  }
+  .slide-stories .badge { background: rgba(255,255,255,0.2); color: #fff; }
+  .slide-stories h2 { font-size: 2.8rem; color: #FFD700; font-weight: 800; margin-bottom: 30px; }
+  .story-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+  .story-card {
+    background: #fff;
+    border: 1px solid rgba(255,215,0,0.2);
+    border-radius: 18px;
+    padding: 30px 28px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .story-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
+  .story-card h4 { color: #d14f1e; font-size: 1.25rem; margin-bottom: 6px; font-weight: 700; }
+  .story-card .industry { color: #999; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+  .story-detail { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .story-col { border-radius: 12px; padding: 16px; }
+  .story-col.before { background: #FFF0F0; }
+  .story-col.after { background: #F0FFF4; }
+  .story-col.expand { background: #F0F7FF; }
+  .story-col label { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; font-weight: 700; }
+  .story-col.before label { color: #c62828; }
+  .story-col.after label { color: #2e7d32; }
+  .story-col.expand label { color: #1565c0; }
+  .story-col p { color: #555; font-size: 0.82rem; line-height: 1.5; }
+  .story-card .result {
+    background: #FFF8E1;
+    border: 1px solid #FFE082;
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: #e65100;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  /* ===== SLIDE 11: ICP & PERSONAS (KOREA) ===== */
+  .slide-icp {
+    background: linear-gradient(135deg, #FF6B35 0%, #F7931E 30%, #e89520 60%, #d48820 100%);
+    min-height: auto;
+    padding: 80px 40px;
+  }
+  .slide-icp .badge { background: rgba(255,255,255,0.25); color: #fff; }
+  .slide-icp h2 { font-size: 2.8rem; color: #fff; font-weight: 800; margin-bottom: 12px; text-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+  .slide-icp .sub { font-size: 1.1rem; color: rgba(255,255,255,0.88); margin-bottom: 36px; line-height: 1.6; }
+
+  .industry-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 40px; }
+  .industry-card {
+    background: #fff;
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 14px;
+    padding: 22px 18px;
+    text-align: center;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .industry-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
+  .industry-card .icon { font-size: 2rem; margin-bottom: 8px; }
+  .industry-card h4 { color: #d14f1e; font-size: 0.95rem; margin-bottom: 6px; }
+  .industry-card p { color: #777; font-size: 0.8rem; line-height: 1.4; }
+
+  .persona-section { margin-bottom: 36px; }
+  .persona-section h3 {
+    font-size: 1.8rem;
+    color: #fff;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(255,255,255,0.2);
+  }
+  .persona-card-full {
+    background: #fff;
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 16px;
+    padding: 30px 28px;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .persona-card-full:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
+  .persona-card-full .persona-header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .persona-card-full .persona-icon { font-size: 2.2rem; }
+  .persona-card-full .persona-title h4 { color: #d14f1e; font-size: 1.15rem; font-weight: 700; }
+  .persona-card-full .persona-title .titles { color: #999; font-size: 0.8rem; }
+
+  .persona-detail-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .persona-detail {
+    background: #FFF8F2;
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .persona-detail label {
+    display: block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #d14f1e;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .persona-detail ul { list-style: none; padding: 0; }
+  .persona-detail ul li {
+    color: #555;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    padding-left: 14px;
+    position: relative;
+    margin-bottom: 4px;
+  }
+  .persona-detail ul li::before { content: '→'; position: absolute; left: 0; color: #FF6B35; }
+
+  /* Objection cards within ICP slide — white background */
+  .slide-icp .challenge-grid .challenge-card {
+    background: #fff !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .slide-icp .challenge-grid .challenge-card h4 { color: #d14f1e !important; }
+  .slide-icp .challenge-grid .challenge-card p { color: #555; }
+
+  /* ===== SLIDE CTA: WORKSHOP ACTIVITY ===== */
+  .slide-cta {
+    background: linear-gradient(135deg, #FF6B35, #F7931E, #FFD700);
+    text-align: center;
+  }
+  .slide-cta h2 { font-size: 3rem; color: #fff; font-weight: 900; margin-bottom: 16px; text-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+  .slide-cta .sub { font-size: 1.15rem; color: rgba(255,255,255,0.95); margin-bottom: 40px; max-width: 750px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+  .activity-form { max-width: 900px; margin: 0 auto; text-align: left; }
+  .activity-form .instructions {
+    background: rgba(255,255,255,0.2);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    color: #fff;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    text-align: center;
+  }
+  .account-row {
+    background: #fff;
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    display: grid;
+    grid-template-columns: 40px 1fr 1fr 1fr 1fr;
+    gap: 14px;
+    align-items: center;
+  }
+  .account-row .row-num {
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, #FF6B35, #F7931E);
+    color: #fff;
+    border-radius: 50%;
+    font-weight: 800;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .account-row input, .account-row select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.3s;
+    background: #fafafa;
+  }
+  .account-row input:focus, .account-row select:focus { outline: none; border-color: #FF6B35; background: #fff; }
+  .account-row input::placeholder { color: #bbb; }
+  .form-labels {
+    display: grid;
+    grid-template-columns: 40px 1fr 1fr 1fr 1fr;
+    gap: 14px;
+    padding: 0 24px;
+    margin-bottom: 8px;
+  }
+  .form-labels span { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.8); font-weight: 700; }
+  .submit-area { text-align: center; margin-top: 28px; }
+  .submit-btn {
+    background: #fff;
+    color: #FF6B35;
+    border: none;
+    padding: 14px 40px;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Inter', sans-serif;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  }
+  .submit-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+
+  /* ===== OUTREACH TAB ===== */
+  .outreach-tab {
+    background: linear-gradient(135deg, #e85d26 0%, #d14f1e 30%, #c44518 60%, #b03c14 100%);
+    padding: 80px 40px;
+    min-height: auto;
+  }
+  .outreach-tab .badge { background: rgba(255,255,255,0.2); color: #fff; }
+  .outreach-tab h2 { font-size: 2.5rem; color: #FFD700; font-weight: 800; margin-bottom: 12px; }
+  .outreach-tab .sub { font-size: 1.05rem; color: rgba(255,255,255,0.78); margin-bottom: 40px; }
+  .outreach-section {
+    background: #fff;
+    border: 1px solid rgba(255,215,0,0.18);
+    border-radius: 18px;
+    padding: 36px 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .outreach-section h3 { color: #d14f1e; font-size: 1.4rem; margin-bottom: 8px; }
+  .outreach-section .target { color: #999; font-size: 0.8rem; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
+  .email-block {
+    background: #FFF8F2;
+    border-radius: 14px;
+    padding: 24px 22px;
+    margin-bottom: 16px;
+  }
+  .email-block label { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: #d14f1e; margin-bottom: 6px; font-weight: 700; }
+  .email-block .subject { color: #333; font-size: 1rem; font-weight: 700; margin-bottom: 12px; }
+  .email-block p, .email-block div { color: #555; font-size: 0.85rem; line-height: 1.7; }
+  .email-block .ref {
+    margin-top: 12px;
+    background: #FFF3E8;
+    border: 1px solid #FFE0CC;
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: #d14f1e;
+    font-size: 0.8rem;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    background: #3a2010;
+    padding: 40px 20px;
+    text-align: center;
+  }
+  .footer p { color: rgba(255,255,255,0.35); font-size: 0.8rem; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .slide { padding: 40px 20px; }
+    .slide-title h1 { font-size: 2.2rem; }
+    h2 { font-size: 2rem !important; }
+    .gartner-grid, .growth-grid, .market-stats, .market-drivers,
+    .ai-grid, .wins-grid, .challenge-grid, .stack-grid,
+    .le-steps, .industry-grid,
+    .persona-detail-grid { grid-template-columns: 1fr; }
+    .story-detail { grid-template-columns: 1fr; }
+    .account-row { grid-template-columns: 1fr; gap: 8px; }
+    .form-labels { display: none; }
+    .nav-dots { display: none; }
+    .lang-toggle { right: 15px; top: 10px; }
+    .dnx-numbers { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LANGUAGE TOGGLE -->
+<div class="lang-toggle">
+  <button class="lang-btn active" onclick="setLang('en')">EN</button>
+  <button class="lang-btn" onclick="setLang('ko')">한국어</button>
+</div>
+
+<!-- NAV DOTS -->
+<div class="nav-dots">
+  <a href="#title"></a>
+  <a href="#gartner"></a>
+  <a href="#growth"></a>
+  <a href="#market"></a>
+  <a href="#ai"></a>
+  <a href="#wins"></a>
+  <a href="#challenges"></a>
+  <a href="#stack"></a>
+  <a href="#landexpand"></a>
+  <a href="#stories"></a>
+  <a href="#icp"></a>
+  <a href="#cta"></a>
+  <a href="#outreach"></a>
+</div>
+
+<!-- ========== SLIDE 1: TITLE ========== -->
+<section class="slide slide-title" id="title">
+  <div class="slide-inner">
+    <div class="partner-badge">
+      <span class="en">🤝 MEGAZONE CLOUD × GRAFANA LABS</span>
+      <span class="ko">🤝 메가존클라우드 × GRAFANA LABS</span>
+    </div>
+    <h1>
+      <span class="en">Your Opportunity to<br>Grow with Grafana 🚀</span>
+      <span class="ko">Grafana와 함께<br>성장하는 기회 🚀</span>
+    </h1>
+    <div class="subtitle">
+      <span class="en">Partner Enablement — Land, Expand & Win Together</span>
+      <span class="ko">파트너 인에이블먼트 — 함께 진입하고, 확장하고, 성공하기</span>
+    </div>
+    <div class="date-badge">
+      <span class="en">📅 April 2026 · GrafanaCON Edition</span>
+      <span class="ko">📅 2026년 4월 · GrafanaCON 에디션</span>
+    </div>
+  </div>
+  <div class="logo-text">GRAFANA</div>
+</section>
+
+<!-- ========== SLIDE 2: GARTNER ========== -->
+<section class="slide slide-gartner" id="gartner">
+  <div class="slide-inner">
+    <div class="badge">
+      <span class="en">🏆 Industry Recognition</span>
+      <span class="ko">🏆 업계 인정</span>
+    </div>
+    <h2>
+      <span class="en">Grafana Labs: A Gartner Magic Quadrant Leader</span>
+      <span class="ko">Grafana Labs: Gartner 매직 쿼드런트 리더</span>
+    </h2>
+    <div class="sub">
+      <span class="en">Grafana Labs has been recognised as a <strong style="color:#FFD700">Leader in the Gartner® Magic Quadrant™ for Observability Platforms for two consecutive years (2024 & 2025)</strong>. In the 2025 evaluation, Grafana Labs was ranked <strong style="color:#FFD700">#1 in Completeness of Vision</strong> — the furthest right of any vendor on the axis — reflecting an industry-leading product roadmap, open-source foundation, and platform breadth.</span>
+      <span class="ko">Grafana Labs는 <strong style="color:#FFD700">2년 연속(2024 & 2025) Gartner® 매직 쿼드런트™ 옵저버빌리티 플랫폼 부문 리더</strong>로 인정받았습니다. 2025년 평가에서 Grafana Labs는 <strong style="color:#FFD700">비전 완성도 #1</strong>을 기록하며 — 21개 벤더 중 가장 오른쪽에 위치 — 업계 최고의 제품 로드맵, 오픈소스 기반, 플랫폼 범위를 반영합니다.</span>
+    </div>
+    <div style="text-align:center; margin-bottom: 18px; color: rgba(255,255,255,0.75); font-size: 0.95rem; font-weight: 600;">
+      <span class="en">🏆 Gartner MQ Leader — 2 Years Running &nbsp;&nbsp;|&nbsp;&nbsp; #1 in Completeness of Vision &nbsp;&nbsp;|&nbsp;&nbsp; Leader among 21 vendors evaluated</span>
+      <span class="ko">🏆 Gartner MQ 리더 — 2년 연속 &nbsp;&nbsp;|&nbsp;&nbsp; 비전 완성도 #1 &nbsp;&nbsp;|&nbsp;&nbsp; 21개 벤더 중 리더</span>
+    </div>
+    <div class="gartner-grid">
+      <div class="gartner-card">
+        <div class="icon">🥇</div>
+        <div class="number">#1</div>
+        <div class="label">
+          <span class="en">Completeness of Vision<br><small>(Furthest right of any vendor)</small></span>
+          <span class="ko">비전 완성도<br><small>(모든 벤더 중 가장 오른쪽)</small></span>
+        </div>
+      </div>
+      <div class="gartner-card">
+        <div class="icon">💰</div>
+        <div class="number">4.18</div>
+        <div class="label">
+          <span class="en">Cost Optimisation<br>(out of 5)</span>
+          <span class="ko">비용 최적화<br>(5점 만점)</span>
+        </div>
+      </div>
+      <div class="gartner-card">
+        <div class="icon">⚙️</div>
+        <div class="number">4.15</div>
+        <div class="label">
+          <span class="en">Platform Operations<br>(out of 5)</span>
+          <span class="ko">플랫폼 운영<br>(5점 만점)</span>
+        </div>
+      </div>
+      <div class="gartner-card">
+        <div class="icon">⭐</div>
+        <div class="number">4.5★</div>
+        <div class="label">
+          <span class="en">Gartner<br>Peer Insights</span>
+          <span class="ko">Gartner<br>Peer Insights</span>
+        </div>
+      </div>
+    </div>
+    <div class="gartner-context">
+      <span class="en">This recognition validates Grafana Cloud's ability to serve as a <strong>strategic, enterprise-grade observability platform</strong> — not just a dashboard or point solution, but a comprehensive system for metrics, logs, traces, profiling, alerting, and incident response. It makes it easier for partners to sell with confidence — customers, analysts, and the market trust Grafana.</span>
+      <span class="ko">이 인정은 Grafana Cloud가 <strong>전략적 엔터프라이즈급 옵저버빌리티 플랫폼</strong>으로 기능할 수 있음을 검증합니다 — 단순한 대시보드나 포인트 솔루션이 아닌, 메트릭, 로그, 트레이스, 프로파일링, 알림, 인시던트 대응을 위한 종합 시스템입니다. 파트너가 자신감을 가지고 판매하기 더 쉬워집니다 — 고객, 분석가, 시장 모두 Grafana를 신뢰합니다.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 3: COMPANY GROWTH ========== -->
+<section class="slide slide-growth" id="growth">
+  <div class="slide-inner">
+    <div class="badge">
+      <span class="en">📈 Grafana Today</span>
+      <span class="ko">📈 오늘의 Grafana</span>
+    </div>
+    <h2>
+      <span class="en">A Company Growing Fast</span>
+      <span class="ko">빠르게 성장하는 회사</span>
+    </h2>
+    <div class="sub">
+      <span class="en">Grafana is one of the fastest-growing companies in observability. More customers, more users, more opportunity for you.</span>
+      <span class="ko">Grafana는 옵저버빌리티 분야에서 가장 빠르게 성장하는 회사입니다. 더 많은 고객, 더 많은 사용자, 파트너에게 더 많은 기회.</span>
+    </div>
+    <div class="growth-grid">
+      <div class="growth-card">
+        <div class="number">35M+</div>
+        <div class="label"><span class="en">Users Worldwide</span><span class="ko">전 세계 사용자</span></div>
+      </div>
+      <div class="growth-card">
+        <div class="number">7,000+</div>
+        <div class="label"><span class="en">Paying Customers</span><span class="ko">유료 고객</span></div>
+      </div>
+      <div class="growth-card">
+        <div class="number">70%</div>
+        <div class="label"><span class="en">of Fortune 50 Use Grafana</span><span class="ko">Fortune 50의 70%가 사용</span></div>
+      </div>
+      <div class="growth-card">
+        <div class="number">$9B</div>
+        <div class="label"><span class="en">Company Valuation</span><span class="ko">기업 가치</span></div>
+      </div>
+      <div class="growth-card">
+        <div class="number">🇯🇵 Japan</div>
+        <div class="label"><span class="en">New Asia Subsidiary<br>(Shows commitment to Asia)</span><span class="ko">아시아 신규 법인<br>(아시아 투자 의지)</span></div>
+      </div>
+      <div class="growth-card">
+        <div class="number">170+</div>
+        <div class="label"><span class="en">Data Source Integrations</span><span class="ko">데이터 소스 통합</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 4: MARKET OPPORTUNITY ========== -->
+<section class="slide slide-market" id="market">
+  <div class="slide-inner">
+    <div class="badge">
+      <span class="en">🌏 The Opportunity</span>
+      <span class="ko">🌏 시장 기회</span>
+    </div>
+    <h2>
+      <span class="en">The Observability Market is Huge</span>
+      <span class="ko">옵저버빌리티 시장은 거대합니다</span>
+    </h2>
+    <div class="sub">
+      <span class="en">The market is growing fast and Asia-Pacific is the fastest-growing region. This is your opportunity.</span>
+      <span class="ko">시장은 빠르게 성장하고 있으며 아시아태평양이 가장 빠른 성장 지역입니다. 바로 여러분의 기회입니다.</span>
+    </div>
+    <div class="market-stats">
+      <div class="market-stat">
+        <div class="number">$23.6B</div>
+        <div class="label"><span class="en">Market Size Today (2024)</span><span class="ko">현재 시장 규모 (2024)</span></div>
+      </div>
+      <div class="market-stat">
+        <div class="number">$164B</div>
+        <div class="label"><span class="en">Projected by 2035</span><span class="ko">2035년 전망</span></div>
+      </div>
+      <div class="market-stat">
+        <div class="number">19.3%</div>
+        <div class="label"><span class="en">CAGR Growth Rate</span><span class="ko">연평균 성장률</span></div>
+      </div>
+    </div>
+    <div class="market-drivers">
+      <div class="market-driver">
+        <div class="icon">🧩</div>
+        <h4><span class="en">Microservices Everywhere</span><span class="ko">마이크로서비스 확산</span></h4>
+        <p><span class="en">Korean companies are moving from simple applications to microservices. This creates complexity — and the need for observability. Traditional monitoring tools can't handle this.</span><span class="ko">한국 기업들이 단순 애플리케이션에서 마이크로서비스로 전환하고 있습니다. 이로 인해 복잡성이 증가하며 옵저버빌리티가 필요합니다. 기존 모니터링 도구로는 대응할 수 없습니다.</span></p>
+      </div>
+      <div class="market-driver">
+        <div class="icon">☁️</div>
+        <h4><span class="en">Cloud Migration</span><span class="ko">클라우드 전환</span></h4>
+        <p><span class="en">Companies are moving to AWS, Azure, GCP. Cloud systems are dynamic and change constantly. They need modern monitoring that can keep up.</span><span class="ko">기업들이 AWS, Azure, GCP로 이전하고 있습니다. 클라우드 시스템은 동적으로 변화하며, 이에 맞는 현대적 모니터링이 필요합니다.</span></p>
+      </div>
+      <div class="market-driver">
+        <div class="icon">🤖</div>
+        <h4><span class="en">AI Needs Monitoring</span><span class="ko">AI 모니터링 필요</span></h4>
+        <p><span class="en">Every company is building AI agents and LLM applications. These AI systems need to be monitored too — this is a brand new market opportunity.</span><span class="ko">모든 기업이 AI 에이전트와 LLM 애플리케이션을 구축하고 있습니다. 이 AI 시스템도 모니터링이 필요합니다 — 완전히 새로운 시장 기회입니다.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 5: AI STORY ========== -->
+<section class="slide slide-ai" id="ai">
+  <div class="slide-inner">
+    <div class="badge">
+      <span class="en">🤖 AI-Powered Observability</span>
+      <span class="ko">🤖 AI 기반 옵저버빌리티</span>
+    </div>
+    <h2>
+      <span class="en">AI is Grafana's Superpower</span>
+      <span class="ko">AI는 Grafana의 초능력</span>
+    </h2>
+    <div class="sub">
+      <span class="en">Grafana is leading the way in using AI to help engineers work faster — and in monitoring AI systems. This is a <strong style="color:#FFD700">huge new market</strong> for partners.</span>
+      <span class="ko">Grafana는 AI를 활용하여 엔지니어의 업무를 돕고, AI 시스템을 모니터링하는 데 앞장서고 있습니다. 파트너에게 <strong style="color:#FFD700">거대한 새로운 시장</strong>입니다.</span>
+    </div>
+    <div class="ai-grid">
+      <div class="ai-card">
+        <div class="icon">🧠</div>
+        <h4><span class="en">Grafana Assistant — AI That Helps Engineers</span><span class="ko">Grafana Assistant — 엔지니어를 돕는 AI</span></h4>
+        <p><span class="en">Ask questions in plain language, get answers instantly. No need to learn complex query languages. Junior engineers can solve problems that used to need senior experts.</span><span class="ko">일반 언어로 질문하면 즉시 답변을 받습니다. 복잡한 쿼리 언어를 배울 필요가 없습니다. 주니어 엔지니어도 시니어 전문가가 필요했던 문제를 해결할 수 있습니다.</span></p>
+        <div class="stat"><span class="en">3.5x faster root cause analysis</span><span class="ko">근본 원인 분석 3.5배 빠름</span></div>
+      </div>
+      <div class="ai-card">
+        <div class="icon">🔍</div>
+        <h4><span class="en">AI Investigations — Auto-Detect Problems</span><span class="ko">AI 조사 — 문제 자동 감지</span></h4>
+        <p><span class="en">When something goes wrong, AI automatically investigates — checks metrics, logs, traces, and gives you a ranked list of possible causes. Incidents that took 2 hours now take 20 minutes.</span><span class="ko">문제가 발생하면 AI가 자동으로 조사합니다 — 메트릭, 로그, 트레이스를 확인하고 가능한 원인을 순위별로 제공합니다. 2시간 걸리던 인시던트가 20분으로 단축됩니다.</span></p>
+        <div class="stat"><span class="en">83% reduction in resolution time</span><span class="ko">해결 시간 83% 단축</span></div>
+      </div>
+      <div class="ai-card">
+        <div class="icon">📡</div>
+        <h4><span class="en">AI Observability — Monitor AI Systems (NEW)</span><span class="ko">AI 옵저버빌리티 — AI 시스템 모니터링 (신규)</span></h4>
+        <p><span class="en">Companies building AI agents and LLM apps need to monitor them. Grafana can track AI inputs, outputs, quality, and flag problems in real time. <strong style="color:#d14f1e">No other observability vendor offers this.</strong></span><span class="ko">AI 에이전트와 LLM 앱을 구축하는 기업은 이를 모니터링해야 합니다. Grafana는 AI 입력, 출력, 품질을 추적하고 실시간으로 문제를 표시합니다. <strong style="color:#d14f1e">다른 옵저버빌리티 벤더는 이 기능을 제공하지 않습니다.</strong></span></p>
+        <div class="stat"><span class="en">Brand new category — first mover advantage</span><span class="ko">완전히 새로운 카테고리 — 선점 효과</span></div>
+      </div>
+      <div class="ai-card">
+        <div class="icon">🌐</div>
+        <h4><span class="en">AI Everywhere — Not Just Cloud</span><span class="ko">어디서나 AI — 클라우드만이 아닌</span></h4>
+        <p><span class="en">Grafana Assistant now works in OSS, Enterprise, AND Cloud. Your customers don't need expensive Cloud licenses to use AI. This removes a huge barrier to adoption.</span><span class="ko">Grafana Assistant는 이제 OSS, Enterprise, Cloud 모두에서 작동합니다. 비싼 Cloud 라이선스 없이도 AI를 사용할 수 있습니다. 도입 장벽이 크게 낮아집니다.</span></p>
+        <div class="stat"><span class="en">Available across all deployment modes</span><span class="ko">모든 배포 방식에서 사용 가능</span></div>
+      </div>
+    </div>
+    <div class="ai-opp">
+      <h4>💰 <span class="en">AI = Partner Revenue Opportunity</span><span class="ko">AI = 파트너 수익 기회</span></h4>
+      <p><span class="en">Partners can sell AI Observability as a new solution to existing customers who are building AI/LLM applications. This is <strong>net-new revenue</strong> — not replacing an existing tool. Every company doing AI will need this. Megazone Cloud's GenAI expertise via the AWS Partner Innovation Alliance creates a natural upsell path.</span><span class="ko">파트너는 AI/LLM 애플리케이션을 구축하는 기존 고객에게 AI 옵저버빌리티를 새로운 솔루션으로 판매할 수 있습니다. 이것은 <strong>순수 신규 매출</strong>입니다 — 기존 도구를 대체하는 것이 아닙니다. AI를 하는 모든 기업에 필요합니다. 메가존클라우드의 AWS Partner Innovation Alliance를 통한 GenAI 전문성이 자연스러운 업셀 경로를 만듭니다.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 6: WHY GRAFANA WINS ========== -->
+<section class="slide slide-wins" id="wins">
+  <div class="slide-inner">
+    <div class="badge">
+      <span class="en">🎯 Competitive Advantage</span>
+      <span class="ko">🎯 경쟁 우위</span>
+    </div>
+    <h2>
+      <span class="en">Why Grafana Wins</span>
+      <span class="ko">Grafana가 이기는 이유</span>
+    </h2>
+    <div class="sub">
+      <span class="en">6 reasons why customers choose Grafana over Datadog, Splunk, Dynatrace, and New Relic</span>
+      <span class="ko">고객이 Datadog, Splunk, Dynatrace, New Relic 대신 Grafana를 선택하는 6가지 이유</span>
+    </div>
+    <div class="wins-grid">
+      <div class="win-card">
+        <div class="icon">🔓</div>
+        <h4><span class="en">No Vendor Lock-In</span><span class="ko">벤더 종속 없음</span></h4>
+        <p><span class="en">Built on open source and open standards (OpenTelemetry). Customers are never trapped. This builds trust.</span><span class="ko">오픈 소스와 개방형 표준(OpenTelemetry) 기반. 고객이 절대 갇히지 않습니다. 신뢰를 구축합니다.</span></p>
+        <div class="vs"><span class="en">vs Competitors: Proprietary agents, locked-in data</span><span class="ko">vs 경쟁사: 독점 에이전트, 데이터 종속</span></div>
+      </div>
+      <div class="win-card">
+        <div class="icon">💰</div>
+        <h4><span class="en">Save 50-70% on Costs</span><span class="ko">비용 50-70% 절감</span></h4>
+        <p><span class="en">Pay based on what you use, not per host or per seat. Adaptive Telemetry cuts waste by up to 80%.</span><span class="ko">호스트당이 아닌 사용량 기반 과금. Adaptive Telemetry로 낭비를 최대 80%까지 절감.</span></p>
+        <div class="vs"><span class="en">vs Datadog: Per-host pricing, surprise bills</span><span class="ko">vs Datadog: 호스트당 과금, 예상치 못한 청구서</span></div>
+      </div>
+      <div class="win-card">
+        <div class="icon">🔌</div>
+        <h4><span class="en">Works With Everything</span><span class="ko">모든 것과 호환</span></h4>
+        <p><span class="en">170+ data sources. Connects to existing tools — no rip-and-replace needed. Start with what you have.</span><span class="ko">170개 이상의 데이터 소스. 기존 도구와 연결 — 교체 불필요. 현재 환경에서 시작.</span></p>
+        <div class="vs"><span class="en">vs Others: Must migrate all data to their platform</span><span class="ko">vs 경쟁사: 모든 데이터를 자사 플랫폼으로 이전 필수</span></div>
+      </div>
+      <div class="win-card">
+        <div class="icon">🧩</div>
+        <h4><span class="en">Built for Microservices</span><span class="ko">마이크로서비스용 설계</span></h4>
+        <p><span class="en">Designed for cloud-native, Kubernetes, containers. Metrics + Logs + Traces + Profiles in one platform.</span><span class="ko">클라우드 네이티브, Kubernetes, 컨테이너를 위해 설계. 메트릭 + 로그 + 트레이스 + 프로파일을 하나의 플랫폼에서.</span></p>
+        <div class="vs"><span class="en">vs Legacy tools: Not designed for modern architecture</span><span class="ko">vs 레거시 도구: 현대 아키텍처에 맞지 않음</span></div>
+      </div>
+      <div class="win-card">
+        <div class="icon">🤖</div>
+        <h4><span class="en">AI That Actually Works</span><span class="ko">실제로 작동하는 AI</span></h4>
+        <p><span class="en">AI Assistant, AI Investigations, AI Observability — available everywhere, not locked behind expensive tiers.</span><span class="ko">AI Assistant, AI 조사, AI 옵저버빌리티 — 비싼 등급에 잠겨있지 않고 어디서나 사용 가능.</span></p>
+        <div class="vs"><span class="en">vs Others: AI limited to premium plans only</span><span class="ko">vs 경쟁사: AI는 프리미엄 플랜에서만 제공</span></div>
+      </div>
+      <div class="win-card">
+        <div class="icon">❤️</div>
+        <h4><span class="en">Engineers Love It</span><span class="ko">엔지니어가 사랑하는</span></h4>
+        <p><span class="en">35M+ users globally. Engineers choose Grafana. Bottom-up adoption makes it easier to sell — demand already exists.</span><span class="ko">전 세계 3,500만 이상의 사용자. 엔지니어가 직접 선택. 바텀업 채택으로 판매가 쉬움 — 수요가 이미 존재합니다.</span></p>
+        <div class="vs"><span class="en">vs Others: Top-down sales only, engineer resistance</span><span class="ko">vs 경쟁사: 톱다운 영업만 가능, 엔지니어 저항</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 7: CUSTOMER CHALLENGES ========== -->
+<section class="slide slide-challenges" id="challenges">
+  <div class="slide-inner">
+    <div class="badge">
+      <span class="en">😟 What Customers Tell Us</span>
+      <span class="ko">😟 고객의 목소리</span>
+    </div>
+    <h2>
+      <span class="en">Key Challenges We Hear</span>
+      <span class="ko">우리가 듣는 주요 과제</span>
+    </h2>
+    <div class="sub">
+      <span class="en">These are the problems customers face every day. When you hear these, Grafana is the answer.</span>
+      <span class="ko">고객이 매일 직면하는 문제입니다. 이런 얘기를 들으면, Grafana가 답입니다.</span>
+    </div>
+    <div class="challenge-grid">
+      <div class="challenge-card">
+        <div class="icon">💸</div>
+        <h4><span class="en">"Our observability costs keep going up"</span><span class="ko">"옵저버빌리티 비용이 계속 증가합니다"</span></h4>
+        <p><span class="en">Cloud-native environments create more data. More data = higher cost. Customers feel they can't control or predict their bills. Current vendors charge per-host, so costs grow with infrastructure.</span><span class="ko">클라우드 네이티브 환경은 더 많은 데이터를 생성합니다. 더 많은 데이터 = 더 높은 비용. 고객은 청구서를 통제하거나 예측할 수 없습니다. 현재 벤더는 호스트당 과금하므로 인프라와 함께 비용이 증가합니다.</span></p>
+        <div class="impact"><span class="en">→ Grafana: Usage-based pricing + Adaptive Telemetry = save 50-80%</span><span class="ko">→ Grafana: 사용량 기반 과금 + Adaptive Telemetry = 50-80% 절감</span></div>
+      </div>
+      <div class="challenge-card">
+        <div class="icon">🔧</div>
+        <h4><span class="en">"We have too many monitoring tools"</span><span class="ko">"모니터링 도구가 너무 많습니다"</span></h4>
+        <p><span class="en">Different teams use different tools. Data is siloed. Engineers waste time switching between 5-10 tools during incidents. Nobody has a complete picture.</span><span class="ko">팀마다 다른 도구를 사용합니다. 데이터가 분산되어 있습니다. 인시던트 중 5-10개 도구를 전환하며 시간을 낭비합니다. 전체 그림을 가진 사람이 없습니다.</span></p>
+        <div class="impact"><span class="en">→ Grafana: Single pane of glass for ALL data from ALL tools</span><span class="ko">→ Grafana: 모든 도구의 모든 데이터를 하나의 화면에서</span></div>
+      </div>
+      <div class="challenge-card">
+        <div class="icon">⏱️</div>
+        <h4><span class="en">"It takes too long to find problems"</span><span class="ko">"문제를 찾는 데 너무 오래 걸립니다"</span></h4>
+        <p><span class="en">When something breaks, it takes hours to find the root cause. Manual correlation across logs, metrics, and traces. Senior engineers are the only ones who can troubleshoot.</span><span class="ko">문제가 발생하면 근본 원인을 찾는 데 몇 시간이 걸립니다. 로그, 메트릭, 트레이스 간 수동 상관 분석. 시니어 엔지니어만 트러블슈팅을 할 수 있습니다.</span></p>
+        <div class="impact"><span class="en">→ Grafana: AI-powered investigations reduce time by 83%</span><span class="ko">→ Grafana: AI 기반 조사로 시간 83% 단축</span></div>
+      </div>
+      <div class="challenge-card">
+        <div class="icon">🔒</div>
+        <h4><span class="en">"We're locked into our current vendor"</span><span class="ko">"현재 벤더에 종속되어 있습니다"</span></h4>
+        <p><span class="en">Proprietary agents and data formats make migration scary. Customers feel trapped. Contract renewals come with big price increases but they feel stuck.</span><span class="ko">독점 에이전트와 데이터 형식이 마이그레이션을 어렵게 합니다. 고객은 갇혀있다고 느낍니다. 계약 갱신 시 큰 가격 인상이 있지만 꼼짝할 수 없습니다.</span></p>
+        <div class="impact"><span class="en">→ Grafana: Open standards (OTel) = no lock-in, easy migration</span><span class="ko">→ Grafana: 개방형 표준(OTel) = 종속 없음, 쉬운 마이그레이션</span></div>
+      </div>
+      <div class="challenge-card">
+        <div class="icon">🧩</div>
+        <h4><span class="en">"Microservices are hard to monitor"</span><span class="ko">"마이크로서비스 모니터링이 어렵습니다"</span></h4>
+        <p><span class="en">Moving to microservices creates complexity. Hundreds of services talking to each other. Traditional monitoring tools can't show the full picture of dependencies and failures.</span><span class="ko">마이크로서비스로 전환하면 복잡성이 증가합니다. 수백 개의 서비스가 서로 통신합니다. 기존 모니터링 도구는 의존성과 장애의 전체 그림을 보여줄 수 없습니다.</span></p>
+        <div class="impact"><span class="en">→ Grafana: App Observability with auto-discovery + Knowledge Graph</span><span class="ko">→ Grafana: 자동 검색 + Knowledge Graph 기반 App Observability</span></div>
+      </div>
+      <div class="challenge-card">
+        <div class="icon">🤖</div>
+        <h4><span class="en">"We're building AI but can't monitor it"</span><span class="ko">"AI를 구축하고 있지만 모니터링할 수 없습니다"</span></h4>
+        <p><span class="en">Companies deploying AI agents and LLMs have no visibility into quality, performance, or safety. Traditional APM tools don't understand AI workloads.</span><span class="ko">AI 에이전트와 LLM을 배포하는 기업은 품질, 성능, 안전성에 대한 가시성이 없습니다. 기존 APM 도구는 AI 워크로드를 이해하지 못합니다.</span></p>
+        <div class="impact"><span class="en">→ Grafana: AI Observability monitors AI agents in real-time</span><span class="ko">→ Grafana: AI 옵저버빌리티가 AI 에이전트를 실시간 모니터링</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 8: GRAFANA STACK ========== -->
+<section class="slide slide-stack" id="stack">
+  <div class="slide-inner">
+    <div class="badge">
+      <span class="en">🛠️ What Partners Can Sell</span>
+      <span class="ko">🛠️ 파트너가 판매할 수 있는 것</span>
+    </div>
+    <h2>
+      <span class="en">The Grafana Cloud Stack</span>
+      <span class="ko">Grafana Cloud 스택</span>
+    </h2>
+    <div class="sub">
+      <span class="en">One platform, many products. Each product = expansion opportunity. Partners can land with one and grow into many.</span>
+      <span class="ko">하나의 플랫폼, 다양한 제품. 각 제품 = 확장 기회. 파트너는 하나로 시작하여 여러 제품으로 확장할 수 있습니다.</span>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-card">
+        <div class="icon">📊</div>
+        <h4>Metrics (Mimir)</h4>
+        <p><span class="en">Monitor server & app performance. Prometheus-compatible. Most common starting point.</span><span class="ko">서버 및 앱 성능 모니터링. Prometheus 호환. 가장 일반적인 시작점.</span></p>
+      </div>
+      <div class="stack-card">
+        <div class="icon">📝</div>
+        <h4>Logs (Loki)</h4>
+        <p><span class="en">Search & analyze log data. Cost-effective alternative to Splunk/ELK. Easy to scale.</span><span class="ko">로그 데이터 검색 및 분석. Splunk/ELK의 비용 효율적 대안. 쉬운 확장.</span></p>
+      </div>
+      <div class="stack-card">
+        <div class="icon">🔗</div>
+        <h4>Traces (Tempo)</h4>
+        <p><span class="en">Track requests across microservices. Find bottlenecks. Essential for distributed systems.</span><span class="ko">마이크로서비스 간 요청 추적. 병목 현상 발견. 분산 시스템에 필수.</span></p>
+      </div>
+      <div class="stack-card">
+        <div class="icon">🔬</div>
+        <h4>Profiles (Pyroscope)</h4>
+        <p><span class="en">See which lines of code use CPU/memory. Reduce infrastructure costs by 10-30%.</span><span class="ko">어떤 코드가 CPU/메모리를 사용하는지 확인. 인프라 비용 10-30% 절감.</span></p>
+      </div>
+      <div class="stack-card">
+        <div class="icon">🚨</div>
+        <h4>IRM</h4>
+        <p><span class="en">On-call, alerts, incident management. Replace PagerDuty. Pay only for active users.</span><span class="ko">온콜, 알림, 인시던트 관리. PagerDuty 대체. 활성 사용자만 과금.</span></p>
+      </div>
+      <div class="stack-card">
+        <div class="icon">☸️</div>
+        <h4>Kubernetes Monitoring</h4>
+        <p><span class="en">Complete K8s visibility. Auto-discovery. Designed for cloud-native environments.</span><span class="ko">완전한 K8s 가시성. 자동 검색. 클라우드 네이티브 환경용 설계.</span></p>
+      </div>
+      <div class="stack-card">
+        <div class="icon">🌐</div>
+        <h4>Frontend Observability</h4>
+        <p><span class="en">Monitor real user experience. Web & mobile. Core Web Vitals and error tracking.</span><span class="ko">실제 사용자 경험 모니터링. 웹 및 모바일. Core Web Vitals 및 오류 추적.</span></p>
+      </div>
+      <div class="stack-card">
+        <div class="icon">🤖</div>
+        <h4>AI Observability (NEW)</h4>
+        <p><span class="en">Monitor LLM/AI agents. Track quality, safety, performance. First-of-its-kind solution.</span><span class="ko">LLM/AI 에이전트 모니터링. 품질, 안전, 성능 추적. 최초의 솔루션.</span></p>
+      </div>
+      <div class="stack-card">
+        <div class="icon">⚡</div>
+        <h4>k6 Performance Testing</h4>
+        <p><span class="en">Load testing and performance validation. Shift-left testing. AI-assisted test creation.</span><span class="ko">부하 테스트 및 성능 검증. Shift-left 테스트. AI 지원 테스트 생성.</span></p>
+      </div>
+    </div>
+    <div class="stack-partner-box">
+      <h4>💼 <span class="en">Partner Revenue Model</span><span class="ko">파트너 수익 모델</span></h4>
+      <p><span class="en">Every product above is a separate revenue stream. Land with <strong>Metrics</strong>, expand to <strong>Logs</strong>, add <strong>Traces</strong>, upsell <strong>IRM</strong> and <strong>AI Observability</strong>. Each expansion = more revenue + more services for your team to deliver (implementation, training, support). Megazone Cloud's 3,000+ cloud projects and 2,000+ certified professionals make you the ideal delivery partner.</span><span class="ko">위의 모든 제품은 별도의 수익원입니다. <strong>Metrics</strong>로 시작하여 <strong>Logs</strong>로 확장하고, <strong>Traces</strong>를 추가하고, <strong>IRM</strong>과 <strong>AI Observability</strong>를 업셀합니다. 각 확장 = 더 많은 수익 + 팀이 제공할 더 많은 서비스(구현, 교육, 지원). 메가존클라우드의 3,000개 이상의 클라우드 프로젝트와 2,000명 이상의 인증 전문가가 이상적인 딜리버리 파트너입니다.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 9: LAND & EXPAND ========== -->
+<section class="slide slide-landexpand" id="landexpand">
+  <div class="slide-inner">
+    <div class="badge">
+      <span class="en">💰 Revenue Model</span>
+      <span class="ko">💰 수익 모델</span>
+    </div>
+    <h2>
+      <span class="en">Land & Expand = Long-Term Revenue</span>
+      <span class="ko">Land & Expand = 장기 수익</span>
+    </h2>
+    <div class="sub">
+      <span class="en">Grafana customers start small and grow. This means recurring, growing revenue for partners.</span>
+      <span class="ko">Grafana 고객은 작게 시작하여 성장합니다. 파트너에게 반복적이고 성장하는 수익을 의미합니다.</span>
+    </div>
+    <div class="le-steps">
+      <div class="le-step">
+        <div class="step-num">1</div>
+        <h4>🎯 <span class="en">Land</span><span class="ko">진입</span></h4>
+        <p><span class="en">Start with one product (e.g., Metrics or Logs). Small deal, low risk, easy to win. Quick POC → fast deployment.</span><span class="ko">한 가지 제품으로 시작 (예: Metrics 또는 Logs). 소규모 거래, 낮은 위험, 쉬운 수주. 빠른 POC → 빠른 배포.</span></p>
+      </div>
+      <div class="le-step">
+        <div class="step-num">2</div>
+        <h4>📈 <span class="en">Expand</span><span class="ko">확장</span></h4>
+        <p><span class="en">Customer sees value → adds more products. More teams start using Grafana. Usage grows naturally over time.</span><span class="ko">고객이 가치를 확인 → 더 많은 제품 추가. 더 많은 팀이 Grafana 사용 시작. 사용량이 자연스럽게 증가.</span></p>
+      </div>
+      <div class="le-step">
+        <div class="step-num">3</div>
+        <h4>🏆 <span class="en">Consolidate</span><span class="ko">통합</span></h4>
+        <p><span class="en">Customer replaces expensive competitors. Grafana becomes the standard platform. Big contract, long-term relationship.</span><span class="ko">고객이 비싼 경쟁 제품을 교체. Grafana가 표준 플랫폼이 됨. 대규모 계약, 장기적 관계.</span></p>
+      </div>
+    </div>
+    <div class="le-partner">
+      <p><span class="en">Every stage = revenue for you. <strong>License revenue</strong> + <strong>implementation services</strong> + <strong>training</strong> + <strong>managed services</strong>. Customers grow → your revenue grows. AWS Marketplace CPPO transactions make procurement seamless.</span><span class="ko">모든 단계 = 파트너의 수익. <strong>라이선스 수익</strong> + <strong>구현 서비스</strong> + <strong>교육</strong> + <strong>관리 서비스</strong>. 고객이 성장 → 파트너의 수익도 성장. AWS Marketplace CPPO 거래로 조달이 원활합니다.</span></p>
+    </div>
+
+    <!-- DNX CASE STUDY -->
+    <div class="dnx-story">
+      <div class="dnx-header">
+        <div class="icon">🇦🇺</div>
+        <div>
+          <h4><span class="en">🏆 Real Example: Partner + Grafana in Action</span><span class="ko">🏆 실제 사례: 파트너 + Grafana 협업</span></h4>
+          <div class="tag"><span class="en">Australian Billing & Payments Company · Partner: DNX</span><span class="ko">호주 빌링 & 결제 회사 · 파트너: DNX</span></div>
+        </div>
+      </div>
+      <p><span class="en">The customer was struggling with familiar challenges: <strong>no standardisation, no central alerting platform, a sprawl of overlapping tools</strong>, and the high cost of maintaining them all.</span><span class="ko">고객은 익숙한 과제를 안고 있었습니다: <strong>표준화 없음, 중앙 알림 플랫폼 없음, 중복되는 도구의 난립</strong>, 그리고 이 모든 것을 유지하는 높은 비용.</span></p>
+      <p><span class="en">DNX began with a <strong>pilot application, completed in just the first week</strong>. Because of that early success, three more applications were quickly added. The customer adopted our <strong>Flex Spend Commit model</strong>, which allowed them to accelerate their adoption of Grafana Cloud and replace multiple tools — including <strong>Datadog, OpenSearch, and PagerDuty</strong> — to bring consolidation and cost savings.</span><span class="ko">DNX는 <strong>파일럿 애플리케이션으로 시작하여 첫 주에 완료</strong>했습니다. 초기 성공으로 인해 세 개의 애플리케이션이 빠르게 추가되었습니다. 고객은 <strong>Flex Spend Commit 모델</strong>을 채택하여 Grafana Cloud 도입을 가속화하고 <strong>Datadog, OpenSearch, PagerDuty</strong>를 포함한 여러 도구를 대체하여 통합과 비용 절감을 실현했습니다.</span></p>
+      <div class="dnx-numbers">
+        <div class="dnx-num">
+          <div class="val">$110K</div>
+          <div class="lbl"><span class="en">Initial Land ACV</span><span class="ko">초기 진입 ACV</span></div>
+        </div>
+        <div class="dnx-num">
+          <div class="val">$500K+</div>
+          <div class="lbl"><span class="en">Expanded ACV</span><span class="ko">확장된 ACV</span></div>
+        </div>
+        <div class="dnx-num">
+          <div class="val">$1.5M+</div>
+          <div class="lbl"><span class="en">Total Contract Value</span><span class="ko">총 계약 가치</span></div>
+        </div>
+      </div>
+      <p><span class="en">Together, DNX and Grafana <strong>closed two deals within three months</strong>, accelerated via AWS Marketplace CPPO transactions, and achieved strong service adoption. Importantly, they also <strong>built a strong executive relationship</strong> with the customer, creating a foundation for long-term growth.</span><span class="ko">DNX와 Grafana는 <strong>3개월 이내에 두 건의 거래를 성사</strong>시켰으며, AWS Marketplace CPPO 거래를 통해 가속화하고 강력한 서비스 채택을 달성했습니다. 중요한 것은, <strong>고객과의 강력한 임원 관계를 구축</strong>하여 장기 성장의 기반을 만들었다는 것입니다.</span></p>
+      <div class="dnx-takeaway">
+        <span class="en">💡 This story shows how partners can deliver quick wins, scale fast, and turn challenges into measurable outcomes. $110K → $1.5M+ in just 3 months. Megazone Cloud's AWS Premier Partner status and CPPO expertise makes this playbook even more powerful for the Korean market.</span>
+        <span class="ko">💡 이 사례는 파트너가 어떻게 빠른 성과를 내고, 빠르게 확장하며, 과제를 측정 가능한 결과로 바꿀 수 있는지를 보여줍니다. 단 3개월 만에 $110K → $1.5M+. 메가존클라우드의 AWS 프리미어 파트너 지위와 CPPO 전문성이 한국 시장에서 이 플레이북을 더욱 강력하게 만듭니다.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 10: CUSTOMER STORIES ========== -->
+<section class="slide slide-stories" id="stories">
+  <div class="slide-inner">
+    <div class="badge">
+      <span class="en">🌟 Real Results — Land & Expand in Action</span>
+      <span class="ko">🌟 실제 결과 — Land & Expand 실행 사례</span>
+    </div>
+    <h2>
+      <span class="en">Customer Expansion Stories</span>
+      <span class="ko">고객 확장 사례</span>
+    </h2>
+    <div class="story-grid">
+
+      <!-- Delivery Hero -->
+      <div class="story-card">
+        <h4>🍕 Delivery Hero</h4>
+        <div class="industry"><span class="en">Food Delivery · 70+ Countries · 2,000+ Users</span><span class="ko">음식 배달 · 70개국 이상 · 2,000명 이상 사용자</span></div>
+        <div class="story-detail">
+          <div class="story-col before">
+            <label><span class="en">Before</span><span class="ko">이전</span></label>
+            <p><span class="en">Legacy monitoring platform. Cloud costs were 15-25% of revenue — unsustainable. Fragmented visibility across 70+ countries. Multiple teams using different tools.</span><span class="ko">레거시 모니터링 플랫폼. 클라우드 비용이 매출의 15-25%로 지속 불가능. 70개국 이상에서 분산된 가시성. 여러 팀이 다른 도구 사용.</span></p>
+          </div>
+          <div class="story-col after">
+            <label><span class="en">After</span><span class="ko">이후</span></label>
+            <p><span class="en">Migrated 2,000+ users to Grafana Cloud. Cloud cost dropped to just 6% of revenue. Unified visibility across all countries. Standardized on one platform.</span><span class="ko">2,000명 이상의 사용자를 Grafana Cloud로 마이그레이션. 클라우드 비용이 매출의 6%로 감소. 모든 국가에서 통합 가시성. 하나의 플랫폼으로 표준화.</span></p>
+          </div>
+          <div class="story-col expand">
+            <label><span class="en">Expansion Journey</span><span class="ko">확장 여정</span></label>
+            <p><span class="en">Started with <strong>Metrics</strong> for one team → added <strong>Logs</strong> for cost savings vs Splunk → expanded to <strong>Traces</strong> for microservices → rolled out <strong>Kubernetes Monitoring</strong> across all regions → now exploring <strong>AI Observability</strong> for their ML-powered delivery optimization.</span><span class="ko"><strong>Metrics</strong>로 한 팀에서 시작 → Splunk 대비 비용 절감을 위해 <strong>Logs</strong> 추가 → 마이크로서비스를 위해 <strong>Traces</strong> 확장 → 모든 지역에 <strong>Kubernetes Monitoring</strong> 배포 → ML 기반 배달 최적화를 위한 <strong>AI Observability</strong> 탐색 중.</span></p>
+          </div>
+        </div>
+        <div class="result"><span class="en">✅ Partner Opportunity: Started as a small deal → became a global platform rollout across 70+ countries. Services needed: migration, training, ongoing support.</span><span class="ko">✅ 파트너 기회: 소규모 거래로 시작 → 70개국 이상의 글로벌 플랫폼 배포로 확대. 필요 서비스: 마이그레이션, 교육, 지속 지원.</span></div>
+      </div>
+
+      <!-- Ocado -->
+      <div class="story-card">
+        <h4>🛒 Ocado Technology</h4>
+        <div class="industry"><span class="en">Grocery Technology · 4 Continents · Automated Warehouses</span><span class="ko">식료품 기술 · 4개 대륙 · 자동화 창고</span></div>
+        <div class="story-detail">
+          <div class="story-col before">
+            <label><span class="en">Before</span><span class="ko">이전</span></label>
+            <p><span class="en">13 different tools from 7 vendors including New Relic, PagerDuty, and OpenSearch. High cost, slow troubleshooting. Engineers frustrated with tool sprawl. No single view of system health.</span><span class="ko">New Relic, PagerDuty, OpenSearch를 포함한 7개 벤더의 13개 도구. 높은 비용, 느린 문제 해결. 엔지니어들이 도구 난립에 좌절. 시스템 상태의 단일 뷰 없음.</span></p>
+          </div>
+          <div class="story-col after">
+            <label><span class="en">After</span><span class="ko">이후</span></label>
+            <p><span class="en">Consolidated to Grafana Cloud. 50%+ apps migrated in just 1 day. Full team adoption in less than 2 weeks. Dramatically faster incident resolution. Major cost savings.</span><span class="ko">Grafana Cloud로 통합. 50% 이상의 앱을 단 1일 만에 마이그레이션. 2주 이내 전체 팀 채택. 인시던트 해결 속도 대폭 향상. 주요 비용 절감.</span></p>
+          </div>
+          <div class="story-col expand">
+            <label><span class="en">Expansion Journey</span><span class="ko">확장 여정</span></label>
+            <p><span class="en">Landed with <strong>Metrics + Logs</strong> replacing New Relic → added <strong>Traces</strong> for warehouse robotics monitoring → expanded to <strong>Dashboards</strong> for business KPIs → now migrating <strong>IRM (from PagerDuty)</strong> to Grafana OnCall → evaluating <strong>Frontend Observability</strong> for customer-facing apps.</span><span class="ko"><strong>Metrics + Logs</strong>로 New Relic 대체하며 시작 → 창고 로보틱스 모니터링을 위해 <strong>Traces</strong> 추가 → 비즈니스 KPI를 위한 <strong>대시보드</strong> 확장 → <strong>IRM(PagerDuty에서)</strong> Grafana OnCall로 마이그레이션 중 → 고객 대면 앱을 위한 <strong>Frontend Observability</strong> 평가 중.</span></p>
+          </div>
+        </div>
+        <div class="result"><span class="en">✅ Partner Opportunity: 13 tools → 1 platform. Massive services opportunity: tool decommissioning, migration, custom dashboards, team training, IRM setup.</span><span class="ko">✅ 파트너 기회: 13개 도구 → 1개 플랫폼. 대규모 서비스 기회: 도구 폐기, 마이그레이션, 커스텀 대시보드, 팀 교육, IRM 설정.</span></div>
+      </div>
+
+      <!-- Dell -->
+      <div class="story-card">
+        <h4>🖥️ Dell Technologies</h4>
+        <div class="industry"><span class="en">Technology · Global Enterprise · Fortune 50</span><span class="ko">기술 · 글로벌 엔터프라이즈 · Fortune 50</span></div>
+        <div class="story-detail">
+          <div class="story-col before">
+            <label><span class="en">Before</span><span class="ko">이전</span></label>
+            <p><span class="en">Limited observability in one engineering team. No company-wide standard for monitoring. Each team chose their own tools independently.</span><span class="ko">하나의 엔지니어링 팀에서만 제한적 옵저버빌리티. 모니터링에 대한 회사 표준 없음. 각 팀이 독립적으로 도구를 선택.</span></p>
+          </div>
+          <div class="story-col after">
+            <label><span class="en">After</span><span class="ko">이후</span></label>
+            <p><span class="en">Now actively expanding to 40-50 additional teams. Usage growing every quarter. Becoming the internal standard for observability at Dell.</span><span class="ko">현재 40-50개 추가 팀으로 적극 확장 중. 매 분기 사용량 증가. Dell 내부 옵저버빌리티 표준이 되고 있음.</span></p>
+          </div>
+          <div class="story-col expand">
+            <label><span class="en">Expansion Journey</span><span class="ko">확장 여정</span></label>
+            <p><span class="en">Started with <strong>Metrics + Dashboards</strong> in 1 team → word-of-mouth spread to neighboring teams → added <strong>Logs</strong> as central logging solution → now rolling out <strong>Kubernetes Monitoring</strong> for cloud-native teams → planning <strong>Traces</strong> and <strong>IRM</strong> as next phase. Classic bottom-up expansion.</span><span class="ko">1개 팀에서 <strong>Metrics + 대시보드</strong>로 시작 → 입소문으로 인접 팀에 확산 → 중앙 로깅 솔루션으로 <strong>Logs</strong> 추가 → 클라우드 네이티브 팀을 위한 <strong>Kubernetes Monitoring</strong> 배포 중 → <strong>Traces</strong>와 <strong>IRM</strong> 다음 단계 계획. 전형적인 바텀업 확장.</span></p>
+          </div>
+        </div>
+        <div class="result"><span class="en">✅ Partner Opportunity: 1 team → 50 teams and growing. Each new team = implementation services + training revenue. Multi-year, growing engagement.</span><span class="ko">✅ 파트너 기회: 1개 팀 → 50개 팀, 계속 성장 중. 새로운 팀마다 = 구현 서비스 + 교육 수익. 다년간 성장하는 계약.</span></div>
+      </div>
+
+      <!-- LexisNexis -->
+      <div class="story-card">
+        <h4>⚖️ LexisNexis</h4>
+        <div class="industry"><span class="en">Legal Technology · Enterprise · Data Analytics</span><span class="ko">법률 기술 · 엔터프라이즈 · 데이터 분석</span></div>
+        <div class="story-detail">
+          <div class="story-col before">
+            <label><span class="en">Before</span><span class="ko">이전</span></label>
+            <p><span class="en">Expensive legacy monitoring tools. Limited visibility across distributed services. Hard to justify ROI to leadership.</span><span class="ko">비싼 레거시 모니터링 도구. 분산 서비스 전반에 제한된 가시성. 리더십에 ROI 정당화 어려움.</span></p>
+          </div>
+          <div class="story-col after">
+            <label><span class="en">After</span><span class="ko">이후</span></label>
+            <p><span class="en">50%+ cost savings visible within first 4 months. Better performance visibility across all services. Clear ROI demonstrated to executives.</span><span class="ko">첫 4개월 이내 50% 이상 비용 절감. 모든 서비스에 대한 향상된 성능 가시성. 경영진에게 명확한 ROI 입증.</span></p>
+          </div>
+          <div class="story-col expand">
+            <label><span class="en">Expansion Journey</span><span class="ko">확장 여정</span></label>
+            <p><span class="en">Landed with <strong>Metrics</strong> to prove cost savings → cost savings funded expansion to <strong>Logs</strong> (replacing expensive legacy tool) → added <strong>Traces</strong> for application performance → expanded to additional business units after proving ROI. Savings from Phase 1 funded Phase 2 and 3.</span><span class="ko"><strong>Metrics</strong>로 비용 절감 증명하며 시작 → 비용 절감으로 <strong>Logs</strong> 확장 자금 확보(비싼 레거시 도구 교체) → 애플리케이션 성능을 위해 <strong>Traces</strong> 추가 → ROI 증명 후 추가 사업부로 확장. 1단계 절감이 2, 3단계 자금 지원.</span></p>
+          </div>
+        </div>
+        <div class="result"><span class="en">✅ Partner Opportunity: Cost savings sell themselves. Once one team saves 50%, other teams ask "we want that too." Each phase = more services revenue.</span><span class="ko">✅ 파트너 기회: 비용 절감이 스스로를 판매합니다. 한 팀이 50% 절감하면 다른 팀도 "우리도 원합니다"라고 합니다. 각 단계 = 더 많은 서비스 수익.</span></div>
+      </div>
+
+      <!-- C Spire -->
+      <div class="story-card">
+        <h4>📱 C Spire</h4>
+        <div class="industry"><span class="en">Telecommunications · US · Network & IT Operations</span><span class="ko">통신 · 미국 · 네트워크 및 IT 운영</span></div>
+        <div class="story-detail">
+          <div class="story-col before">
+            <label><span class="en">Before</span><span class="ko">이전</span></label>
+            <p><span class="en">Updates and changes took days. Low adoption of existing monitoring tools — engineers didn't find them useful. Slow incident response time.</span><span class="ko">업데이트와 변경에 며칠이 소요. 기존 모니터링 도구의 낮은 채택률 — 엔지니어가 유용하지 않다고 판단. 느린 인시던트 대응 시간.</span></p>
+          </div>
+          <div class="story-col after">
+            <label><span class="en">After</span><span class="ko">이후</span></label>
+            <p><span class="en">95% voluntary team adoption. Updates from days to 30 minutes. Engineers actively chose Grafana over alternatives — bottom-up love.</span><span class="ko">95% 자발적 팀 채택. 업데이트 시간이 며칠에서 30분으로. 엔지니어가 대안보다 Grafana를 적극 선택 — 바텀업 선호.</span></p>
+          </div>
+          <div class="story-col expand">
+            <label><span class="en">Expansion Journey</span><span class="ko">확장 여정</span></label>
+            <p><span class="en">Started with <strong>Dashboards + Metrics</strong> for network monitoring → engineers loved it so much adoption reached 95% → expanded to <strong>Logs</strong> for centralized troubleshooting → added <strong>Alerting</strong> to replace manual monitoring → exploring <strong>IRM</strong> for on-call management. Engineers drove every expansion.</span><span class="ko"><strong>대시보드 + Metrics</strong>로 네트워크 모니터링 시작 → 엔지니어가 너무 좋아해서 채택률 95% 달성 → 중앙화된 트러블슈팅을 위해 <strong>Logs</strong> 확장 → 수동 모니터링 대체를 위해 <strong>알림</strong> 추가 → 온콜 관리를 위한 <strong>IRM</strong> 탐색 중. 엔지니어가 모든 확장을 주도.</span></p>
+          </div>
+        </div>
+        <div class="result"><span class="en">✅ Partner Opportunity: When engineers love a tool, expansion is organic. 95% adoption = guaranteed renewals + natural upsell. Telecom = highly relevant for Korean market (SK Telecom, KT, LG U+).</span><span class="ko">✅ 파트너 기회: 엔지니어가 도구를 사랑하면 확장은 자연스럽습니다. 95% 채택 = 보장된 갱신 + 자연스러운 업셀. 통신 = 한국 시장에 매우 관련 (SK텔레콤, KT, LG U+).</span></div>
+      </div>
+
+      <!-- Palantir -->
+      <div class="story-card">
+        <h4>🌍 Palantir</h4>
+        <div class="industry"><span class="en">Data Analytics · Global · Enterprise Platform</span><span class="ko">데이터 분석 · 글로벌 · 엔터프라이즈 플랫폼</span></div>
+        <div class="story-detail">
+          <div class="story-col before">
+            <label><span class="en">Before</span><span class="ko">이전</span></label>
+            <p><span class="en">Using Datadog. High and growing costs. Needed to unify monitoring across multiple complex environments. Vendor lock-in concerns with proprietary agents.</span><span class="ko">Datadog 사용. 높고 증가하는 비용. 여러 복잡한 환경에서 모니터링 통합 필요. 독점 에이전트로 인한 벤더 종속 우려.</span></p>
+          </div>
+          <div class="story-col after">
+            <label><span class="en">After</span><span class="ko">이후</span></label>
+            <p><span class="en">Successfully migrated from Datadog to Grafana Cloud. Unified all environments on one open-standards platform. Significant cost reduction with usage-based pricing.</span><span class="ko">Datadog에서 Grafana Cloud로 성공적 마이그레이션. 하나의 개방형 표준 플랫폼에서 모든 환경 통합. 사용량 기반 과금으로 상당한 비용 절감.</span></p>
+          </div>
+          <div class="story-col expand">
+            <label><span class="en">Expansion Journey</span><span class="ko">확장 여정</span></label>
+            <p><span class="en">Migrated <strong>Metrics</strong> first (Datadog replacement) → moved <strong>Logs</strong> for massive cost savings at scale → added <strong>Traces</strong> for distributed platform monitoring → adopted <strong>Kubernetes Monitoring</strong> for container orchestration → evaluating <strong>Profiles</strong> for code-level optimization of their data platform. Full competitive displacement.</span><span class="ko"><strong>Metrics</strong> 먼저 마이그레이션(Datadog 대체) → 대규모 비용 절감을 위해 <strong>Logs</strong> 이전 → 분산 플랫폼 모니터링을 위해 <strong>Traces</strong> 추가 → 컨테이너 오케스트레이션을 위한 <strong>Kubernetes Monitoring</strong> 채택 → 데이터 플랫폼의 코드 수준 최적화를 위한 <strong>Profiles</strong> 평가 중. 완전한 경쟁 대체.</span></p>
+          </div>
+        </div>
+        <div class="result"><span class="en">✅ Partner Opportunity: Full Datadog replacement = large deal. Migration services are high-value. Shows partners can win competitive displacements — Grafana beats incumbents on cost AND openness.</span><span class="ko">✅ 파트너 기회: 전면적 Datadog 교체 = 대규모 거래. 마이그레이션 서비스는 고부가가치. 파트너가 경쟁 대체에서 이길 수 있음을 보여줌 — Grafana는 비용과 개방성 모두에서 기존 벤더를 이깁니다.</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 11: ICP & PERSONAS FOR KOREA ========== -->
+<section class="slide slide-icp" id="icp">
+  <div class="slide-inner">
+    <div class="badge">
+      <span class="en">🇰🇷 Korea Market</span>
+      <span class="ko">🇰🇷 한국 시장</span>
+    </div>
+    <h2>
+      <span class="en">Who to Target in Korea</span>
+      <span class="ko">한국에서 타겟해야 할 대상</span>
+    </h2>
+    <div class="sub">
+      <span class="en">These are the key industries, personas, and how to approach them. Focus on companies with complex IT, microservices, and high cloud usage.</span>
+      <span class="ko">핵심 산업, 페르소나, 접근 방법입니다. 복잡한 IT, 마이크로서비스, 높은 클라우드 사용량을 가진 기업에 집중하세요.</span>
+    </div>
+
+    <!-- KEY INDUSTRIES -->
+    <div class="industry-grid">
+      <div class="industry-card">
+        <div class="icon">🏦</div>
+        <h4><span class="en">Financial Services</span><span class="ko">금융 서비스</span></h4>
+        <p><span class="en">Banks, fintech, insurance. High compliance. Mission-critical systems. Samsung Card, KB Bank, Kakao Pay, Toss.</span><span class="ko">은행, 핀테크, 보험. 높은 컴플라이언스. 미션 크리티컬 시스템. 삼성카드, KB은행, 카카오페이, 토스.</span></p>
+      </div>
+      <div class="industry-card">
+        <div class="icon">🎮</div>
+        <h4><span class="en">Gaming & Tech</span><span class="ko">게임 & 기술</span></h4>
+        <p><span class="en">NCSoft, Nexon, Krafton, Netmarble. Massive microservices. Real-time performance critical. High data volume.</span><span class="ko">엔씨소프트, 넥슨, 크래프톤, 넷마블. 대규모 마이크로서비스. 실시간 성능 중요. 높은 데이터 볼륨.</span></p>
+      </div>
+      <div class="industry-card">
+        <div class="icon">🛒</div>
+        <h4><span class="en">E-Commerce & Platform</span><span class="ko">이커머스 & 플랫폼</span></h4>
+        <p><span class="en">Coupang, Naver, Kakao. Cloud-native. Kubernetes-heavy. Rapid scaling. Cost pressure from high telemetry volume.</span><span class="ko">쿠팡, 네이버, 카카오. 클라우드 네이티브. Kubernetes 중심. 빠른 확장. 높은 텔레메트리 볼륨으로 인한 비용 압박.</span></p>
+      </div>
+      <div class="industry-card">
+        <div class="icon">📱</div>
+        <h4><span class="en">Telecom</span><span class="ko">통신</span></h4>
+        <p><span class="en">SK Telecom, KT, LG U+. Large infrastructure. 5G services. Moving to cloud. Need to monitor hybrid environments.</span><span class="ko">SK텔레콤, KT, LG U+. 대규모 인프라. 5G 서비스. 클라우드 전환 중. 하이브리드 환경 모니터링 필요.</span></p>
+      </div>
+      <div class="industry-card">
+        <div class="icon">🏭</div>
+        <h4><span class="en">Manufacturing</span><span class="ko">제조</span></h4>
+        <p><span class="en">Samsung, Hyundai, LG. Smart factory, IoT monitoring. Digital transformation. Hybrid cloud and edge computing.</span><span class="ko">삼성, 현대, LG. 스마트 팩토리, IoT 모니터링. 디지털 전환. 하이브리드 클라우드 및 엣지 컴퓨팅.</span></p>
+      </div>
+      <div class="industry-card">
+        <div class="icon">🏥</div>
+        <h4><span class="en">Healthcare & Government</span><span class="ko">의료 & 정부</span></h4>
+        <p><span class="en">Hospitals, government digital services. Data sovereignty requirements. Open source preference for transparency.</span><span class="ko">병원, 정부 디지털 서비스. 데이터 주권 요구사항. 투명성을 위한 오픈 소스 선호.</span></p>
+      </div>
+    </div>
+
+    <!-- PERSONA 1 -->
+    <div class="persona-section">
+      <h3>👨‍💻 <span class="en">Persona 1: The Engineer (User)</span><span class="ko">페르소나 1: 엔지니어 (사용자)</span></h3>
+      <div class="persona-card-full">
+        <div class="persona-header">
+          <div class="persona-icon">👨‍💻</div>
+          <div class="persona-title">
+            <h4><span class="en">Hands-On Practitioner</span><span class="ko">현장 실무자</span></h4>
+            <div class="titles">SRE · DevOps Engineer · Platform Engineer · Software Developer · Engineering Manager</div>
+          </div>
+        </div>
+        <div class="persona-detail-grid">
+          <div class="persona-detail">
+            <label><span class="en">😟 What Challenges They Face</span><span class="ko">😟 직면하는 과제</span></label>
+            <ul>
+              <li><span class="en">Switching between multiple tools during incidents wastes time</span><span class="ko">인시던트 중 여러 도구 간 전환으로 시간 낭비</span></li>
+              <li><span class="en">Hard to correlate metrics, logs, and traces together</span><span class="ko">메트릭, 로그, 트레이스를 함께 상관 분석하기 어려움</span></li>
+              <li><span class="en">Noisy alerts — too many false alarms, real problems get missed</span><span class="ko">노이즈 알림 — 허위 경보가 너무 많아 실제 문제를 놓침</span></li>
+              <li><span class="en">Pressure to ship features fast while keeping systems stable</span><span class="ko">시스템 안정성을 유지하면서 빠르게 기능을 출시해야 하는 압박</span></li>
+              <li><span class="en">Senior engineers spend too much time on troubleshooting</span><span class="ko">시니어 엔지니어가 트러블슈팅에 너무 많은 시간 소비</span></li>
+            </ul>
+          </div>
+          <div class="persona-detail">
+            <label><span class="en">❤️ What They Care About</span><span class="ko">❤️ 그들이 중요시하는 것</span></label>
+            <ul>
+              <li><span class="en">Speed — find and fix problems quickly</span><span class="ko">속도 — 빠르게 문제를 찾고 해결</span></li>
+              <li><span class="en">Simplicity — one tool, not five</span><span class="ko">단순함 — 다섯 개가 아닌 하나의 도구</span></li>
+              <li><span class="en">Less noise — only alert me for real problems</span><span class="ko">적은 노이즈 — 실제 문제만 알림</span></li>
+              <li><span class="en">Open source — don't force proprietary agents on me</span><span class="ko">오픈 소스 — 독점 에이전트를 강요하지 않음</span></li>
+              <li><span class="en">AI that helps me, not replaces me</span><span class="ko">나를 대체하는 것이 아니라 돕는 AI</span></li>
+            </ul>
+          </div>
+          <div class="persona-detail">
+            <label><span class="en">💬 How to Position Grafana</span><span class="ko">💬 Grafana 포지셔닝 방법</span></label>
+            <ul>
+              <li><span class="en">"See all your data in one place — metrics, logs, traces"</span><span class="ko">"메트릭, 로그, 트레이스 — 모든 데이터를 한 곳에서"</span></li>
+              <li><span class="en">"AI Assistant helps you troubleshoot — ask questions in plain language"</span><span class="ko">"AI Assistant가 트러블슈팅을 도움 — 일반 언어로 질문"</span></li>
+              <li><span class="en">"35M engineers already use and love Grafana"</span><span class="ko">"3,500만 엔지니어가 이미 Grafana를 사용하고 좋아합니다"</span></li>
+              <li><span class="en">"Works with your existing tools — no need to rip and replace"</span><span class="ko">"기존 도구와 호환 — 교체 불필요"</span></li>
+              <li><span class="en">"Open source — no vendor lock-in, you control your data"</span><span class="ko">"오픈 소스 — 벤더 종속 없음, 데이터를 직접 제어"</span></li>
+            </ul>
+          </div>
+          <div class="persona-detail">
+            <label><span class="en">❓ Discovery Questions</span><span class="ko">❓ 발굴 질문</span></label>
+            <ul>
+              <li><span class="en">"How many tools do you switch between during an incident?"</span><span class="ko">"인시던트 중 몇 개의 도구를 전환하시나요?"</span></li>
+              <li><span class="en">"How long does it typically take to find the root cause?"</span><span class="ko">"근본 원인을 찾는 데 보통 얼마나 걸리나요?"</span></li>
+              <li><span class="en">"Are you using Prometheus or OpenTelemetry today?"</span><span class="ko">"현재 Prometheus나 OpenTelemetry를 사용하고 계시나요?"</span></li>
+              <li><span class="en">"What percentage of alerts are false positives?"</span><span class="ko">"알림 중 허위 경보 비율은 어느 정도인가요?"</span></li>
+              <li><span class="en">"Would AI-assisted troubleshooting help your team?"</span><span class="ko">"AI 지원 트러블슈팅이 팀에 도움이 될까요?"</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PERSONA 2 -->
+    <div class="persona-section">
+      <h3>⚙️ <span class="en">Persona 2: The Platform Leader (Operator)</span><span class="ko">페르소나 2: 플랫폼 리더 (운영자)</span></h3>
+      <div class="persona-card-full">
+        <div class="persona-header">
+          <div class="persona-icon">⚙️</div>
+          <div class="persona-title">
+            <h4><span class="en">Observability Strategy Owner</span><span class="ko">옵저버빌리티 전략 책임자</span></h4>
+            <div class="titles">Head of Observability · Platform Lead · DevOps Manager · SRE Manager · Cloud Architect</div>
+          </div>
+        </div>
+        <div class="persona-detail-grid">
+          <div class="persona-detail">
+            <label><span class="en">😟 What Challenges They Face</span><span class="ko">😟 직면하는 과제</span></label>
+            <ul>
+              <li><span class="en">Managing too many tools — different teams use different platforms</span><span class="ko">너무 많은 도구 관리 — 팀마다 다른 플랫폼 사용</span></li>
+              <li><span class="en">Costs growing faster than the business — hard to predict bills</span><span class="ko">비즈니스보다 빠르게 증가하는 비용 — 청구서 예측 어려움</span></li>
+              <li><span class="en">Scaling observability across many teams is time-consuming</span><span class="ko">많은 팀에 옵저버빌리티를 확장하는 것은 시간 소모적</span></li>
+              <li><span class="en">Can't attribute monitoring costs to specific teams or services</span><span class="ko">모니터링 비용을 특정 팀이나 서비스에 귀속시킬 수 없음</span></li>
+              <li><span class="en">Pressure to standardize on fewer tools and open standards</span><span class="ko">더 적은 도구와 개방형 표준으로 표준화해야 하는 압박</span></li>
+            </ul>
+          </div>
+          <div class="persona-detail">
+            <label><span class="en">❤️ What They Care About</span><span class="ko">❤️ 그들이 중요시하는 것</span></label>
+            <ul>
+              <li><span class="en">Cost control and predictability</span><span class="ko">비용 통제 및 예측 가능성</span></li>
+              <li><span class="en">Tool consolidation — fewer vendors, simpler operations</span><span class="ko">도구 통합 — 더 적은 벤더, 더 간단한 운영</span></li>
+              <li><span class="en">Open standards (OpenTelemetry) — avoid vendor lock-in</span><span class="ko">개방형 표준 (OpenTelemetry) — 벤더 종속 회피</span></li>
+              <li><span class="en">Scaling observability as a service for internal teams</span><span class="ko">내부 팀을 위한 서비스로 옵저버빌리티 확장</span></li>
+              <li><span class="en">Compliance, security, and data governance</span><span class="ko">컴플라이언스, 보안, 데이터 거버넌스</span></li>
+            </ul>
+          </div>
+          <div class="persona-detail">
+            <label><span class="en">💬 How to Position Grafana</span><span class="ko">💬 Grafana 포지셔닝 방법</span></label>
+            <ul>
+              <li><span class="en">"Consolidate 5+ tools into one platform — save 50-70%"</span><span class="ko">"5개 이상의 도구를 하나의 플랫폼으로 통합 — 50-70% 절감"</span></li>
+              <li><span class="en">"Usage-based pricing — no surprises, pay for what you use"</span><span class="ko">"사용량 기반 과금 — 놀라움 없이, 사용한 만큼만 지불"</span></li>
+              <li><span class="en">"Built on OpenTelemetry — no vendor lock-in, ever"</span><span class="ko">"OpenTelemetry 기반 — 벤더 종속 절대 없음"</span></li>
+              <li><span class="en">"Adaptive Telemetry cuts data costs by up to 80%"</span><span class="ko">"Adaptive Telemetry로 데이터 비용 최대 80% 절감"</span></li>
+              <li><span class="en">"FinOps dashboard shows cost per team, per service"</span><span class="ko">"FinOps 대시보드로 팀별, 서비스별 비용 확인"</span></li>
+            </ul>
+          </div>
+          <div class="persona-detail">
+            <label><span class="en">❓ Discovery Questions</span><span class="ko">❓ 발굴 질문</span></label>
+            <ul>
+              <li><span class="en">"How many observability tools are you managing today?"</span><span class="ko">"현재 몇 개의 옵저버빌리티 도구를 관리하고 계시나요?"</span></li>
+              <li><span class="en">"What is your annual spend on observability? Is it growing?"</span><span class="ko">"옵저버빌리티에 대한 연간 지출은 얼마인가요? 증가하고 있나요?"</span></li>
+              <li><span class="en">"Can you attribute monitoring costs to specific teams?"</span><span class="ko">"모니터링 비용을 특정 팀에 귀속시킬 수 있나요?"</span></li>
+              <li><span class="en">"Are you adopting OpenTelemetry or open standards?"</span><span class="ko">"OpenTelemetry나 개방형 표준을 도입하고 계시나요?"</span></li>
+              <li><span class="en">"Are any vendor contracts coming up for renewal?"</span><span class="ko">"갱신 예정인 벤더 계약이 있나요?"</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PERSONA 3 -->
+    <div class="persona-section">
+      <h3>👔 <span class="en">Persona 3: The Executive (Decision Maker)</span><span class="ko">페르소나 3: 임원 (의사결정자)</span></h3>
+      <div class="persona-card-full">
+        <div class="persona-header">
+          <div class="persona-icon">👔</div>
+          <div class="persona-title">
+            <h4><span class="en">Business Decision Maker</span><span class="ko">비즈니스 의사결정자</span></h4>
+            <div class="titles">CTO · CIO · VP Engineering · VP Infrastructure · VP Platform · Head of IT</div>
+          </div>
+        </div>
+        <div class="persona-detail-grid">
+          <div class="persona-detail">
+            <label><span class="en">😟 What Challenges They Face</span><span class="ko">😟 직면하는 과제</span></label>
+            <ul>
+              <li><span class="en">Rising IT costs — need to show ROI on every investment</span><span class="ko">증가하는 IT 비용 — 모든 투자에 ROI 입증 필요</span></li>
+              <li><span class="en">Risk of customer-facing outages damaging brand and revenue</span><span class="ko">고객 대면 장애로 인한 브랜드 및 매출 손상 위험</span></li>
+              <li><span class="en">Digital transformation projects need better visibility</span><span class="ko">디지털 전환 프로젝트에 더 나은 가시성 필요</span></li>
+              <li><span class="en">Too many vendors and contracts to manage</span><span class="ko">관리해야 할 벤더와 계약이 너무 많음</span></li>
+              <li><span class="en">AI initiatives need monitoring but no solution exists</span><span class="ko">AI 이니셔티브에 모니터링이 필요하지만 솔루션이 없음</span></li>
+            </ul>
+          </div>
+          <div class="persona-detail">
+            <label><span class="en">❤️ What They Care About</span><span class="ko">❤️ 그들이 중요시하는 것</span></label>
+            <ul>
+              <li><span class="en">Business outcomes — revenue, customer retention, uptime</span><span class="ko">비즈니스 성과 — 매출, 고객 유지, 가동 시간</span></li>
+              <li><span class="en">Lower total cost of ownership</span><span class="ko">총 소유 비용 절감</span></li>
+              <li><span class="en">Reduce risk of outages and SLA violations</span><span class="ko">장애 및 SLA 위반 위험 감소</span></li>
+              <li><span class="en">Speed to market — help developers ship faster</span><span class="ko">시장 출시 속도 — 개발자가 빠르게 배포</span></li>
+              <li><span class="en">Strategic vendor relationships — not just a tool purchase</span><span class="ko">전략적 벤더 관계 — 단순 도구 구매가 아닌</span></li>
+            </ul>
+          </div>
+          <div class="persona-detail">
+            <label><span class="en">💬 How to Position Grafana</span><span class="ko">💬 Grafana 포지셔닝 방법</span></label>
+            <ul>
+              <li><span class="en">"Gartner MQ Leader — trusted by 70% of Fortune 50"</span><span class="ko">"Gartner MQ 리더 — Fortune 50의 70%가 신뢰"</span></li>
+              <li><span class="en">"Reduce TCO by 50-70% vs Datadog/Splunk"</span><span class="ko">"Datadog/Splunk 대비 TCO 50-70% 절감"</span></li>
+              <li><span class="en">"Faster incident resolution = less downtime = happier customers"</span><span class="ko">"빠른 인시던트 해결 = 적은 다운타임 = 만족스러운 고객"</span></li>
+              <li><span class="en">"AI Observability supports your AI strategy"</span><span class="ko">"AI 옵저버빌리티가 AI 전략을 지원"</span></li>
+              <li><span class="en">"One strategic platform instead of 5+ vendors"</span><span class="ko">"5개 이상의 벤더 대신 하나의 전략적 플랫폼"</span></li>
+            </ul>
+          </div>
+          <div class="persona-detail">
+            <label><span class="en">❓ Discovery Questions</span><span class="ko">❓ 발굴 질문</span></label>
+            <ul>
+              <li><span class="en">"What is the cost of 1 hour of downtime for your business?"</span><span class="ko">"귀사의 1시간 다운타임 비용은 얼마인가요?"</span></li>
+              <li><span class="en">"Are you consolidating IT vendors this year?"</span><span class="ko">"올해 IT 벤더를 통합할 계획이 있으신가요?"</span></li>
+              <li><span class="en">"How is observability supporting your cloud/AI strategy?"</span><span class="ko">"옵저버빌리티가 클라우드/AI 전략을 어떻게 지원하고 있나요?"</span></li>
+              <li><span class="en">"Have you experienced any major outages recently?"</span><span class="ko">"최근 주요 장애를 경험하신 적이 있나요?"</span></li>
+              <li><span class="en">"Is your current vendor contract up for renewal soon?"</span><span class="ko">"현재 벤더 계약이 곧 갱신 예정인가요?"</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OBJECTION HANDLING -->
+    <div class="persona-section">
+      <h3>🛡️ <span class="en">Common Objections & How to Handle Them</span><span class="ko">일반적인 반론 및 대응 방법</span></h3>
+      <div class="challenge-grid">
+        <div class="challenge-card" style="border-color: rgba(255,255,255,0.3);">
+          <h4><span class="en">"We already use Datadog/Splunk"</span><span class="ko">"이미 Datadog/Splunk를 사용합니다"</span></h4>
+          <p><span class="en">That's great — Grafana works alongside existing tools. Start with Grafana as a visualization layer on top. Once they see the value, they naturally expand and consolidate. No need to rip-and-replace day one.</span><span class="ko">좋습니다 — Grafana는 기존 도구와 함께 작동합니다. 먼저 시각화 레이어로 Grafana를 시작하세요. 가치를 확인하면 자연스럽게 확장하고 통합합니다. 첫날부터 교체할 필요가 없습니다.</span></p>
+        </div>
+        <div class="challenge-card" style="border-color: rgba(255,255,255,0.3);">
+          <h4><span class="en">"Open source means no support"</span><span class="ko">"오픈 소스는 지원이 없다"</span></h4>
+          <p><span class="en">Grafana Cloud is fully managed SaaS with 24/7 enterprise support, SLAs, and dedicated customer success. It's backed by a $9B company with 1,400+ employees. Open source is the foundation, not the limitation.</span><span class="ko">Grafana Cloud는 24/7 엔터프라이즈 지원, SLA, 전담 고객 성공팀을 갖춘 완전관리형 SaaS입니다. 1,400명 이상의 직원을 가진 90억 달러 기업이 지원합니다. 오픈 소스는 기반이지 한계가 아닙니다.</span></p>
+        </div>
+        <div class="challenge-card" style="border-color: rgba(255,255,255,0.3);">
+          <h4><span class="en">"Is Grafana enterprise-ready?"</span><span class="ko">"Grafana는 엔터프라이즈에 적합한가요?"</span></h4>
+          <p><span class="en">70% of Fortune 50 use Grafana. Gartner MQ Leader. Samsung, Dell, PayPal, Goldman Sachs — all use Grafana in production. 7,000+ paying enterprise customers globally.</span><span class="ko">Fortune 50의 70%가 Grafana를 사용합니다. Gartner MQ 리더. 삼성, Dell, PayPal, Goldman Sachs — 모두 프로덕션에서 Grafana 사용. 전 세계 7,000개 이상의 유료 엔터프라이즈 고객.</span></p>
+        </div>
+        <div class="challenge-card" style="border-color: rgba(255,255,255,0.3);">
+          <h4><span class="en">"Migration is too risky"</span><span class="ko">"마이그레이션이 너무 위험합니다"</span></h4>
+          <p><span class="en">Grafana supports OpenTelemetry — no proprietary agents. Customers can run both platforms in parallel during migration. Ocado migrated 50% of apps in 1 day with zero downtime. We support phased migration.</span><span class="ko">Grafana는 OpenTelemetry를 지원합니다 — 독점 에이전트 없음. 마이그레이션 중 두 플랫폼을 병렬 운영 가능. Ocado는 다운타임 없이 1일 만에 50% 앱을 마이그레이션했습니다. 단계적 마이그레이션을 지원합니다.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 12: WORKSHOP ACTIVITY ========== -->
+<section class="slide slide-cta" id="cta">
+  <div class="slide-inner">
+    <h2>
+      <span class="en">🎯 Workshop Activity</span>
+      <span class="ko">🎯 워크숍 활동</span>
+    </h2>
+    <div class="sub">
+      <span class="en">Now it's your turn! Nominate 5 accounts from your territory that we can start an outreach campaign for together. Think about companies with microservices, cloud migration, high monitoring costs, or AI initiatives.</span>
+      <span class="ko">이제 여러분의 차례입니다! 함께 아웃리치 캠페인을 시작할 수 있는 5개 어카운트를 추천해 주세요. 마이크로서비스, 클라우드 전환, 높은 모니터링 비용, 또는 AI 이니셔티브가 있는 기업을 떠올려 보세요.</span>
+    </div>
+    <div class="activity-form">
+      <div class="instructions">
+        <span class="en">📝 <strong>Instructions:</strong> For each account, tell us the company name, industry, which persona you'd target first, and why this account is a good fit for Grafana. We'll build a customized outreach plan together!</span>
+        <span class="ko">📝 <strong>안내:</strong> 각 어카운트에 대해 회사명, 산업, 먼저 타겟할 페르소나, 그리고 이 어카운트가 Grafana에 적합한 이유를 알려주세요. 함께 맞춤형 아웃리치 계획을 수립하겠습니다!</span>
+      </div>
+      <div class="form-labels">
+        <span></span>
+        <span><span class="en">Company Name</span><span class="ko">회사명</span></span>
+        <span><span class="en">Industry</span><span class="ko">산업</span></span>
+        <span><span class="en">Target Persona</span><span class="ko">타겟 페르소나</span></span>
+        <span><span class="en">Why This Account?</span><span class="ko">이 어카운트를 선택한 이유?</span></span>
+      </div>
+      <div class="account-row">
+        <div class="row-num">1</div>
+        <input type="text" placeholder="e.g., Samsung SDS" id="company1">
+        <select id="industry1"><option value="">Select Industry...</option><option value="financial">Financial Services</option><option value="gaming">Gaming & Tech</option><option value="ecommerce">E-Commerce & Platform</option><option value="telecom">Telecom</option><option value="manufacturing">Manufacturing</option><option value="healthcare">Healthcare & Government</option><option value="other">Other</option></select>
+        <select id="persona1"><option value="">Select Persona...</option><option value="engineer">👨‍💻 Engineer</option><option value="platform">⚙️ Platform Leader</option><option value="executive">👔 Executive</option></select>
+        <input type="text" placeholder="e.g., High Datadog costs, contract renewal Q3" id="reason1">
+      </div>
+      <div class="account-row">
+        <div class="row-num">2</div>
+        <input type="text" placeholder="e.g., Coupang" id="company2">
+        <select id="industry2"><option value="">Select Industry...</option><option value="financial">Financial Services</option><option value="gaming">Gaming & Tech</option><option value="ecommerce">E-Commerce & Platform</option><option value="telecom">Telecom</option><option value="manufacturing">Manufacturing</option><option value="healthcare">Healthcare & Government</option><option value="other">Other</option></select>
+        <select id="persona2"><option value="">Select Persona...</option><option value="engineer">👨‍💻 Engineer</option><option value="platform">⚙️ Platform Leader</option><option value="executive">👔 Executive</option></select>
+        <input type="text" placeholder="e.g., Heavy K8s, microservices complexity" id="reason2">
+      </div>
+      <div class="account-row">
+        <div class="row-num">3</div>
+        <input type="text" placeholder="e.g., KB Financial Group" id="company3">
+        <select id="industry3"><option value="">Select Industry...</option><option value="financial">Financial Services</option><option value="gaming">Gaming & Tech</option><option value="ecommerce">E-Commerce & Platform</option><option value="telecom">Telecom</option><option value="manufacturing">Manufacturing</option><option value="healthcare">Healthcare & Government</option><option value="other">Other</option></select>
+        <select id="persona3"><option value="">Select Persona...</option><option value="engineer">👨‍💻 Engineer</option><option value="platform">⚙️ Platform Leader</option><option value="executive">👔 Executive</option></select>
+        <input type="text" placeholder="e.g., Digital transformation, compliance needs" id="reason3">
+      </div>
+      <div class="account-row">
+        <div class="row-num">4</div>
+        <input type="text" placeholder="e.g., NCSoft" id="company4">
+        <select id="industry4"><option value="">Select Industry...</option><option value="financial">Financial Services</option><option value="gaming">Gaming & Tech</option><option value="ecommerce">E-Commerce & Platform</option><option value="telecom">Telecom</option><option value="manufacturing">Manufacturing</option><option value="healthcare">Healthcare & Government</option><option value="other">Other</option></select>
+        <select id="persona4"><option value="">Select Persona...</option><option value="engineer">👨‍💻 Engineer</option><option value="platform">⚙️ Platform Leader</option><option value="executive">👔 Executive</option></select>
+        <input type="text" placeholder="e.g., Massive scale, real-time performance" id="reason4">
+      </div>
+      <div class="account-row">
+        <div class="row-num">5</div>
+        <input type="text" placeholder="e.g., SK Telecom" id="company5">
+        <select id="industry5"><option value="">Select Industry...</option><option value="financial">Financial Services</option><option value="gaming">Gaming & Tech</option><option value="ecommerce">E-Commerce & Platform</option><option value="telecom">Telecom</option><option value="manufacturing">Manufacturing</option><option value="healthcare">Healthcare & Government</option><option value="other">Other</option></select>
+        <select id="persona5"><option value="">Select Persona...</option><option value="engineer">👨‍💻 Engineer</option><option value="platform">⚙️ Platform Leader</option><option value="executive">👔 Executive</option></select>
+        <input type="text" placeholder="e.g., 5G infrastructure, hybrid cloud" id="reason5">
+      </div>
+      <div class="submit-area">
+        <button class="submit-btn" onclick="submitAccounts()">
+          <span class="en">Submit My 5 Accounts →</span>
+          <span class="ko">5개 어카운트 제출 →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== OUTREACH CAMPAIGN TEMPLATES ========== -->
+<section class="outreach-tab" id="outreach">
+  <div class="slide-inner">
+    <div class="badge">
+      <span class="en">📧 Outreach Campaign Templates</span>
+      <span class="ko">📧 아웃리치 캠페인 템플릿</span>
+    </div>
+    <h2>
+      <span class="en">Sample Outreach for Each Persona</span>
+      <span class="ko">각 페르소나별 아웃리치 샘플</span>
+    </h2>
+    <div class="sub">
+      <span class="en">Use these email templates to reach out to each persona. Customize with the target company name and industry.</span>
+      <span class="ko">각 페르소나에 맞는 이메일 템플릿을 활용하세요. 대상 회사명과 산업에 맞게 커스터마이즈하세요.</span>
+    </div>
+
+    <!-- OUTREACH 1 -->
+    <div class="outreach-section">
+      <h3><span class="en">📧 Email 1: To the Engineer / DevOps / SRE</span><span class="ko">📧 이메일 1: 엔지니어 / DevOps / SRE 대상</span></h3>
+      <div class="target"><span class="en">Target: SRE, DevOps Engineer, Platform Engineer</span><span class="ko">대상: SRE, DevOps 엔지니어, 플랫폼 엔지니어</span></div>
+      <div class="email-block">
+        <label>Subject Line</label>
+        <div class="subject"><span class="en">Tired of switching between 5 tools during an incident?</span><span class="ko">인시던트 중 5개 도구를 전환하는 것에 지치셨나요?</span></div>
+        <div>
+          <p><span class="en">Hi [Name],</span><span class="ko">안녕하세요 [이름]님,</span></p><br>
+          <p><span class="en">I work with engineering teams in Korea who deal with the same challenge — too many monitoring tools, too much noise, too little time to find the root cause.</span><span class="ko">한국의 엔지니어링 팀과 함께 일하며 같은 과제를 접합니다 — 너무 많은 모니터링 도구, 너무 많은 노이즈, 근본 원인을 찾을 시간이 너무 부족합니다.</span></p><br>
+          <p><span class="en">Grafana Cloud brings your metrics, logs, traces, and alerts into <strong>one place</strong>. And with AI-powered troubleshooting, your team can find root causes <strong>3.5x faster</strong> — without needing senior engineers on every incident.</span><span class="ko">Grafana Cloud는 메트릭, 로그, 트레이스, 알림을 <strong>하나의 플랫폼</strong>으로 통합합니다. AI 기반 트러블슈팅으로 팀이 근본 원인을 <strong>3.5배 빠르게</strong> 찾을 수 있습니다 — 매 인시던트마다 시니어 엔지니어가 필요하지 않습니다.</span></p><br>
+          <p><span class="en">It works with your existing tools (Prometheus, OpenTelemetry, AWS, Kubernetes) — no rip and replace.</span><span class="ko">기존 도구(Prometheus, OpenTelemetry, AWS, Kubernetes)와 호환됩니다 — 교체 불필요.</span></p><br>
+          <p><span class="en">Would you be open to a 20-minute demo to see how it works?</span><span class="ko">작동 방식을 확인할 수 있는 20분 데모에 관심이 있으신가요?</span></p><br>
+          <p><span class="en">Best,<br>[Your Name]</span><span class="ko">감사합니다,<br>[이름]</span></p>
+        </div>
+        <div class="ref"><span class="en">📌 Reference: Ocado migrated from New Relic + 13 tools → Grafana Cloud. 50% of apps migrated in 1 day. Full adoption in &lt;2 weeks.</span><span class="ko">📌 참고: Ocado는 New Relic + 13개 도구에서 Grafana Cloud로 마이그레이션. 1일 만에 50% 앱 마이그레이션. 2주 이내 전체 채택.</span></div>
+      </div>
+    </div>
+
+    <!-- OUTREACH 2 -->
+    <div class="outreach-section">
+      <h3><span class="en">📧 Email 2: To the Platform / Observability Leader</span><span class="ko">📧 이메일 2: 플랫폼 / 옵저버빌리티 리더 대상</span></h3>
+      <div class="target"><span class="en">Target: Head of Observability, Platform Lead, DevOps Manager</span><span class="ko">대상: 옵저버빌리티 책임자, 플랫폼 리드, DevOps 매니저</span></div>
+      <div class="email-block">
+        <label>Subject Line</label>
+        <div class="subject"><span class="en">Cut observability costs by 50% without losing visibility</span><span class="ko">가시성을 잃지 않고 옵저버빌리티 비용 50% 절감</span></div>
+        <div>
+          <p><span class="en">Hi [Name],</span><span class="ko">안녕하세요 [이름]님,</span></p><br>
+          <p><span class="en">Many platform teams in Korea tell us the same thing: observability costs are growing faster than the business, and managing multiple tools across teams is becoming unsustainable.</span><span class="ko">한국의 많은 플랫폼 팀이 같은 이야기를 합니다: 옵저버빌리티 비용이 비즈니스보다 빠르게 증가하고, 팀 전체에서 여러 도구를 관리하는 것이 지속 불가능해지고 있습니다.</span></p><br>
+          <p><span class="en">Grafana Cloud helps you <strong>consolidate tools, reduce costs by 50-70%</strong>, and deliver observability as a service to your internal teams. Usage-based pricing means no surprise bills, and our Adaptive Telemetry feature can cut unnecessary data costs by up to 80%.</span><span class="ko">Grafana Cloud는 <strong>도구를 통합하고 비용을 50-70% 절감</strong>하며, 내부 팀에 서비스로서의 옵저버빌리티를 제공합니다. 사용량 기반 과금으로 예상치 못한 청구서가 없으며, Adaptive Telemetry 기능으로 불필요한 데이터 비용을 최대 80%까지 절감합니다.</span></p><br>
+          <p><span class="en">We're built on OpenTelemetry — no vendor lock-in, no proprietary agents.</span><span class="ko">OpenTelemetry 기반으로 구축되어 벤더 종속이나 독점 에이전트가 없습니다.</span></p><br>
+          <p><span class="en">Would it make sense to share how companies like [similar company] are standardizing on Grafana?</span><span class="ko">[유사 기업]과 같은 회사가 어떻게 Grafana로 표준화하고 있는지 공유해 드릴까요?</span></p><br>
+          <p><span class="en">Best,<br>[Your Name]</span><span class="ko">감사합니다,<br>[이름]</span></p>
+        </div>
+        <div class="ref"><span class="en">📌 Reference: Delivery Hero migrated 2,000+ users to Grafana Cloud. Cloud cost dropped from 15-25% to 6% of revenue across 70 countries.</span><span class="ko">📌 참고: Delivery Hero는 2,000명 이상의 사용자를 Grafana Cloud로 마이그레이션. 70개국에서 클라우드 비용이 매출의 15-25%에서 6%로 감소.</span></div>
+      </div>
+    </div>
+
+    <!-- OUTREACH 3 -->
+    <div class="outreach-section">
+      <h3><span class="en">📧 Email 3: To the Executive / CTO / VP Engineering</span><span class="ko">📧 이메일 3: 임원 / CTO / VP 엔지니어링 대상</span></h3>
+      <div class="target"><span class="en">Target: CTO, CIO, VP Engineering, VP Infrastructure</span><span class="ko">대상: CTO, CIO, VP 엔지니어링, VP 인프라</span></div>
+      <div class="email-block">
+        <label>Subject Line</label>
+        <div class="subject"><span class="en">How [Industry] leaders reduce downtime & cut monitoring costs by 50%</span><span class="ko">[산업] 리더들이 다운타임을 줄이고 모니터링 비용을 50% 절감하는 방법</span></div>
+        <div>
+          <p><span class="en">Hi [Name],</span><span class="ko">안녕하세요 [이름]님,</span></p><br>
+          <p><span class="en">Grafana Labs is the <strong>Gartner Magic Quadrant Leader</strong> in Observability — trusted by 70% of the Fortune 50.</span><span class="ko">Grafana Labs는 옵저버빌리티 분야 <strong>Gartner 매직 쿼드런트 리더</strong>이며 Fortune 50의 70%가 신뢰합니다.</span></p><br>
+          <p><span class="en">We help companies like yours:</span><span class="ko">귀사와 같은 기업을 돕고 있습니다:</span></p>
+          <p><span class="en">✅ Reduce observability TCO by 50-70%</span><span class="ko">✅ 옵저버빌리티 TCO 50-70% 절감</span></p>
+          <p><span class="en">✅ Cut incident resolution time by 83%</span><span class="ko">✅ 인시던트 해결 시간 83% 단축</span></p>
+          <p><span class="en">✅ Consolidate 5+ monitoring tools into one strategic platform</span><span class="ko">✅ 5개 이상의 모니터링 도구를 하나의 전략적 플랫폼으로 통합</span></p>
+          <p><span class="en">✅ Monitor AI/LLM workloads with our new AI Observability solution</span><span class="ko">✅ 새로운 AI 옵저버빌리티 솔루션으로 AI/LLM 워크로드 모니터링</span></p><br>
+          <p><span class="en">I'd love to share a 15-minute executive briefing on how Grafana is helping [industry] companies improve reliability while lowering costs.</span><span class="ko">Grafana가 [산업] 기업의 신뢰성을 높이면서 비용을 절감하는 방법에 대한 15분 경영진 브리핑을 공유하고 싶습니다.</span></p><br>
+          <p><span class="en">Best,<br>[Your Name]</span><span class="ko">감사합니다,<br>[이름]</span></p>
+        </div>
+        <div class="ref"><span class="en">📌 Reference: LexisNexis achieved 50%+ cost savings within 4 months. Dell expanded from 1 team to 50 teams after seeing results.</span><span class="ko">📌 참고: LexisNexis는 4개월 이내에 50% 이상 비용 절감 달성. Dell은 결과 확인 후 1개 팀에서 50개 팀으로 확장.</span></div>
+      </div>
+    </div>
+
+    <!-- OUTREACH 4 -->
+    <div class="outreach-section">
+      <h3><span class="en">📧 Email 4: To AI/ML Teams</span><span class="ko">📧 이메일 4: AI/ML 팀 대상</span></h3>
+      <div class="target"><span class="en">Target: Head of AI, ML Engineering Lead, Data Science Director</span><span class="ko">대상: AI 책임자, ML 엔지니어링 리드, 데이터 사이언스 디렉터</span></div>
+      <div class="email-block">
+        <label>Subject Line</label>
+        <div class="subject"><span class="en">Your AI agents are live — but can you see what they're doing?</span><span class="ko">AI 에이전트가 실행 중입니다 — 하지만 무엇을 하고 있는지 보이시나요?</span></div>
+        <div>
+          <p><span class="en">Hi [Name],</span><span class="ko">안녕하세요 [이름]님,</span></p><br>
+          <p><span class="en">As your team deploys AI agents and LLM-powered applications into production, a new challenge emerges: <strong>how do you monitor what they're actually doing?</strong></span><span class="ko">팀이 AI 에이전트와 LLM 기반 애플리케이션을 프로덕션에 배포하면서 새로운 과제가 등장합니다: <strong>실제로 무엇을 하고 있는지 어떻게 모니터링하시나요?</strong></span></p><br>
+          <p><span class="en">Grafana's new <strong>AI Observability</strong> solution (just announced at GrafanaCON 2026) lets you:</span><span class="ko">Grafana의 새로운 <strong>AI 옵저버빌리티</strong> 솔루션(GrafanaCON 2026에서 발표)으로 다음이 가능합니다:</span></p>
+          <p><span class="en">🔍 Monitor AI agent behavior — inputs, outputs, and decision flows — in real time</span><span class="ko">🔍 AI 에이전트 행동 — 입력, 출력, 의사결정 흐름 — 실시간 모니터링</span></p>
+          <p><span class="en">📊 Evaluate output quality and flag issues like hallucinations or policy violations</span><span class="ko">📊 출력 품질 평가 및 환각이나 정책 위반 같은 문제 표시</span></p>
+          <p><span class="en">🚨 Get alerts for anomalous behavior or potential data exposure</span><span class="ko">🚨 비정상 행동이나 데이터 노출 가능성에 대한 알림</span></p>
+          <p><span class="en">🔗 Correlate AI performance with your existing application observability</span><span class="ko">🔗 AI 성능과 기존 애플리케이션 옵저버빌리티의 상관 분석</span></p><br>
+          <p><span class="en">No other observability platform offers this today. Would a quick demo be useful?</span><span class="ko">현재 다른 옵저버빌리티 플랫폼은 이 기능을 제공하지 않습니다. 간단한 데모가 도움이 될까요?</span></p><br>
+          <p><span class="en">Best,<br>[Your Name]</span><span class="ko">감사합니다,<br>[이름]</span></p>
+        </div>
+        <div class="ref"><span class="en">📌 This was born from Grafana's internal AI monitoring. First-mover advantage in a brand new market category.</span><span class="ko">📌 Grafana의 내부 AI 모니터링에서 탄생했습니다. 완전히 새로운 시장 카테고리에서의 선점 효과.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<div class="footer">
+  <p>
+    <span class="en">Grafana Labs × Megazone Cloud · Partner Enablement · April 2026<br>Confidential — For Partner Use Only</span>
+    <span class="ko">Grafana Labs × 메가존클라우드 · 파트너 인에이블먼트 · 2026년 4월<br>기밀 — 파트너 전용</span>
+  </p>
+</div>
+
+<script>
+function setLang(lang) {
+  const btns = document.querySelectorAll('.lang-btn');
+  if (lang === 'ko') {
+    document.body.classList.add('korean');
+    btns[0].classList.remove('active');
+    btns[1].classList.add('active');
+  } else {
+    document.body.classList.remove('korean');
+    btns[0].classList.add('active');
+    btns[1].classList.remove('active');
+  }
+}
+
+function submitAccounts() {
+  var body = 'Megazone Cloud × Grafana — Partner Account Nominations\n\n';
+  for (var i = 1; i <= 5; i++) {
+    var company = document.getElementById('company' + i) ? document.getElementById('company' + i).value : '';
+    var industry = document.getElementById('industry' + i) ? document.getElementById('industry' + i).value : '';
+    var persona = document.getElementById('persona' + i) ? document.getElementById('persona' + i).value : '';
+    var reason = document.getElementById('reason' + i) ? document.getElementById('reason' + i).value : '';
+    body += 'Account ' + i + ':\n';
+    body += '  Company: ' + (company || '(not filled)') + '\n';
+    body += '  Industry: ' + (industry || '(not selected)') + '\n';
+    body += '  Persona: ' + (persona || '(not selected)') + '\n';
+    body += '  Reason: ' + (reason || '(not filled)') + '\n\n';
+  }
+  var subject = encodeURIComponent('Megazone Cloud — My 5 Target Accounts for Grafana');
+  var encodedBody = encodeURIComponent(body);
+  window.location.href = 'mailto:rene.wong@grafana.com?subject=' + subject + '&body=' + encodedBody;
+}
+</script>
+
+</body>
+</html>
